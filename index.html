@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Game Changer</title>
+<title>THEGAMECHANGE</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff;color:#111}
 .wrap{max-width:640px;margin:0 auto;padding:16px 16px 90px}
 h1{font-size:42px;margin:8px 0 4px;color:#FF6B00;letter-spacing:.5px;text-align:center}
 .sub{text-align:center;color:#444;margin:0 0 14px}
-.ghost{font-size:96px;text-align:center;line-height:1}
+.ghost{text-align:center;line-height:1} .ghost img{width:140px;height:auto}
 .card{border:1px solid #eee;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 button{border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;background:#FF6B00;color:#fff}
 button.sec{background:#111;color:#fff}button.ghostbtn{background:#eee;color:#111}
 input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0}
-.tabs{display:flex;gap:8px}.tabs button{flex:1}
+.tabs{display:flex;gap:8px} .tabs button{flex:1}
 .menu{position:fixed;left:0;right:0;bottom:0;background:#111;display:flex;overflow-x:auto;z-index:20}
 .menu button{background:transparent;color:#fff;white-space:nowrap;padding:14px 12px;border-radius:0;flex:1}
 .menu button.on{background:#FF6B00}
@@ -27,9 +27,9 @@ small{color:#666}.hidden{display:none}
 </style></head>
 <body>
 <div class="wrap" id="intro">
-<h1 id="logoTap">The Game Changer</h1>
+<h1 id="logoTap">THE GAME CHANGER</h1>
 <p class="sub">Social inside a classified shop • Powersports • Cars • Boats • Action Sports • USA only</p>
-<div class="ghost">👻</div>
+<div class="ghost"><img src="ghost.png" alt="Game Changer Ghost Mascot" style="width:140px;height:auto"></div>
 <p style="text-align:center"><small>Single ghost helper • Tap ghost for help • Tap THE GAME CHANGER header 5 times for hidden Admin</small></p>
 <div class="card">
 <div class="tabs"><button id="tabUp">Sign Up</button><button id="tabIn" class="ghostbtn">Log In</button></div>
@@ -54,7 +54,7 @@ small{color:#666}.hidden{display:none}
 </div>
 
 <div class="wrap hidden" id="app">
-<div class="top"><div><b>The Game Changer</b><br><small id="who"></small></div><div><span class="badge">⭐ <span id="pts">100</span> pts</span> <button class="ghostbtn" onclick="toggleDark()">Dark</button> <button class="ghostbtn" onclick="logout()">Log Out</button></div></div>
+<div class="top"><div><b>THE GAME CHANGER</b><br><small id="who"></small></div><div><span class="badge">⭐ <span id="pts">100</span> pts</span> <button class="ghostbtn" onclick="toggleDark()">Dark</button> <button class="ghostbtn" onclick="logout()">Log Out</button></div></div>
 
 <div id="page-Feed">
 <h2>Feed — Homepage</h2>
@@ -84,7 +84,7 @@ small{color:#666}.hidden{display:none}
 <div id="page-Games" class="hidden"><h2>Games</h2>
 <div class="card"><b>Pong</b> — Classic arcade<br><a href="https://nite.games" target="_blank">Open nite.games →</a></div>
 <div class="card"><b>Tetris</b> — Classic arcade<br><a href="https://www.gamezipper.com" target="_blank">Open gamezipper.com →</a></div>
-<div class="card"><b>Tap Ghost Game</b><br>Score: <span id="tapScore">0</span><br><button onclick="tapGhost()">👻 Tap Ghost • +2</button></div>
+<div class="card"><b>Tap Ghost Game</b><br>Score: <span id="tapScore">0</span><br><button onclick="tapGhost()">Ghost Tap • +2</button></div>
 </div>
 
 <div id="page-Garage" class="hidden"><h2>Garage</h2>
@@ -105,7 +105,7 @@ small{color:#666}.hidden{display:none}
 <button onclick="showPage('Feed')">Feed</button><button onclick="showPage('Shop')">Shop</button><button onclick="showPage('Auctions')">Auctions</button><button onclick="showPage('Race')">Race</button><button onclick="showPage('Games')">Games</button><button onclick="showPage('Garage')">Garage</button><button onclick="showPage('Postcards')">Postcards</button><button onclick="showPage('Scan')">Scan to Sell</button>
 </div>
 
-<div class="floatghost hidden" id="floatGhost" onclick="toggleChat()">👻</div>
+<div class="floatghost hidden" id="floatGhost" onclick="toggleChat()"><img src="ghost.png" alt="Ghost" style="width:52px;height:52px;border-radius:50%"></div>
 <div class="chat hidden" id="chat"><b>Ghost Helper</b><p><small>Ask me about Feed, Shop, Auctions, Race, Games, Garage, Postcards, Scan to Sell. Quote: Ride hard, post loud, sell smart. True story: Island Powersports in Massapequa is where the fastest stories start.</small></p><button class="ghostbtn" onclick="toggleChat()">Close</button></div>
 
 <script>
@@ -125,7 +125,7 @@ let auctions=[{n:'2026 Kawasaki KLX110R - Auction',bid:2100,ends:'Ends in 2d 4h'
 let feed=[{t:'Island Powersports just dropped new bikes in Shop — YZ250F, KLX110R, Sea-Doo Spark. Tap Shop to see them all.',l:24},{t:'Race is live! Tap fast, win trophies, earn points.',l:12}];
 function $(id){return document.getElementById(id)}
 function toggleDark(){document.body.style.background=document.body.style.background==='rgb(10, 10, 10)'?'#fff':'#0A0A0A';document.body.style.color=document.body.style.background==='rgb(10, 10, 10)'?'#fff':'#111'}
-function toggleChat(){ $('chat').classList.toggle('hidden')}
+function toggleChat(){$('chat').classList.toggle('hidden')}
 function updatePts(){ $('pts').textContent=pts; $('pts2').textContent=pts; $('troph').textContent=troph; $('troph2').textContent=troph}
 function showPage(p){['Feed','Shop','Auctions','Race','Games','Garage','Postcards','Scan','Admin'].forEach(k=>{let el=$('page-'+k); if(el) el.classList.toggle('hidden',k!==p)}); document.querySelectorAll('.menu button').forEach(b=>b.classList.toggle('on',b.textContent.trim()===(p==='Scan'?'Scan to Sell':p))); if(p==='Shop')renderShop(); if(p==='Auctions')renderAuctions(); if(p==='Garage')renderMy();}
 function setCat(c){cat=c;renderShop()}
@@ -149,7 +149,10 @@ document.getElementById('tabIn').onclick=()=>{ $('signup').classList.add('hidden
 document.getElementById('btnSignup').onclick=()=>{let n=$('suName').value.trim(),e=$('suEmail').value.trim(),p=$('suPass').value,p2=$('suPass2').value;if(!n||!e||!e.includes('@')){$('suMsg').innerHTML='Add a name and a valid email.';return}if(p.length<6){$('suMsg').innerHTML='Password must be at least 6 characters.';return}if(p!==p2){$('suMsg').innerHTML='Passwords do not match.';return}if(!$('suUSA').checked){$('suMsg').innerHTML='Check USA only to continue.';return}localStorage.setItem('gc_user',JSON.stringify({n:n,e:e,p:p}));$('suMsg').innerHTML='Account created for '+n+' — tap ENTER.';$('who').textContent=n+' • '+e}
 document.getElementById('btnLogin').onclick=()=>{let e=$('liEmail').value.trim(),p=$('liPass').value;let u=JSON.parse(localStorage.getItem('gc_user')||'null');if(!u||u.e!==e||u.p!==p){$('liMsg').innerHTML='Email not found or wrong password. Use Sign Up to create an account.';return}$('who').textContent=u.n+' • '+u.e;$('liMsg').innerHTML='Logged in as '+u.n+' — tap ENTER.'}
 document.getElementById('btnEnter').onclick=()=>{let u=JSON.parse(localStorage.getItem('gc_user')||'null');if(u){$('who').textContent=u.n+' • '+u.e}else{$('who').textContent='Guest — Sign Up to save your account'};document.getElementById('intro').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('menu').classList.remove('hidden');document.getElementById('floatGhost').classList.remove('hidden');renderShop();renderAuctions();renderFeed();renderMy();showPage('Feed')}
-document.getElementById('logoTap').onclick=()=>{taps++;if(taps>=5){taps=0;showPage('Admin');alert('Admin opened — hidden panel')}}
+document.getElementById('logoTap').onclick=()=>{taps++;if(taps>=5){taps=0;document.getElementById('intro').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('menu').classList.remove('hidden');document.getElementById('floatGhost').classList.remove('hidden');showPage('Admin');alert('Admin opened — hidden panel')}}
+let appTaps=0;
+let appLogo=document.getElementById('appLogo');
+if(appLogo){appLogo.onclick=()=>{appTaps++;if(appTaps>=5){appTaps=0;showPage('Admin');alert('Admin opened')}}}
 ['suEmail','liEmail'].forEach(id=>{let el=$(id); if(el) el.value=''})
 updatePts();
 </script></body></html>
