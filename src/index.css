@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{
+  --bg:#FFFFFF; --surface:#FFF7F0; --card:#FFFFFF; --ink:#111114; --muted:#6B6B72;
+  --line:#FFE4CC; --orange:#FF6B00; --orange2:#FF8C00; --cyan:#00D4FF; --green:#22C55E; --beige:#f5e6c8;
+  --shadow:0 18px 40px rgba(255,107,0,.14);
+}
+[data-theme="dark"]{
+  --bg:#0A0A0A; --surface:#151515; --card:#17171A; --ink:#FFFFFF; --muted:#B9B9C2;
+  --line:#2A2A2E; --shadow:0 18px 44px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.display{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+.pill{border-radius:9999px}
+.card{border-radius:32px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.glass{background:rgba(255,255,255,.82);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7)}
+[data-theme="dark"] .glass{background:rgba(22,22,26,.82);border-color:rgba(255,255,255,.12)}
+.hero-mesh{background:linear-gradient(115deg,#FF6B00,#FF8C00 32%,#FF6A00 62%,#FF4500);border-radius:0 0 48px 48px}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@keyframes kenburns{0%{transform:scale(1) translateX(0)}100%{transform:scale(1.12) translateX(-2%)}}
+@keyframes pulseOrange{0%,100%{box-shadow:0 0 0 0 rgba(255,107,0,.45)}50%{box-shadow:0 0 0 10px rgba(255,107,0,0)}}
+@keyframes raceGhost{0%{left:2%}50%{left:78%}100%{left:2%}}
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0)}100%{transform:translateY(340px) rotate(540deg);opacity:0}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.floaty{animation:floaty 4.2s ease-in-out infinite}
+.kenburns{animation:kenburns 7s ease-in-out infinite alternate}
+.pulse-orange{animation:pulseOrange 1.8s infinite}
+.holo{background:linear-gradient(90deg,#FF6B00,#00D4FF,#FF6B00);background-size:200% 100%;animation:shimmer 3s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+.no-scrollbar::-webkit-scrollbar{display:none}
+input,select,textarea{outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--orange)!important;box-shadow:0 0 0 3px rgba(255,107,0,.14)}
+.game-tile{transition:transform .25s,box-shadow .25s}
+.game-tile:hover{transform:scale(1.05);box-shadow:0 16px 30px rgba(255,107,0,.35)}
+.vehicle-card{transition:transform .3s,box-shadow .3s;transform-style:preserve-3d}
+.vehicle-card:hover{transform:translateY(-5px) rotateX(2deg) rotateY(-2deg);box-shadow:0 24px 48px rgba(255,107,0,.22)}
