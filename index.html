@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Game Changer — Super Reel, Major Barkley Audio Deck &amp; Postcards</title>
+  <style>
+    :root {
+      --bg: #07090d;
+      --surface: #10141c;
+      --surface-2: #171d29;
+      --surface-3: #1f2737;
+      --text: #f5f7fb;
+      --muted: #96a4b8;
+      --accent: #f5b700;
+      --accent-soft: rgba(245, 183, 0, 0.16);
+      --green: #1db954;
+      --red: #ff3b30;
+      --cyan: #22d3ee;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(255, 59, 48, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 5%, rgba(245, 183, 0, 0.15), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 12px 64px;
+    }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--red), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #090b0f;
+      font-size: 0.95rem;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    .pill-gold {
+      background: var(--accent-soft);
+      border-color: rgba(245, 183, 0, 0.35);
+      color: #ffd447;
+    }
+
+    .pill-green {
+      background: rgba(29, 185, 84, 0.15);
+      border-color: rgba(29, 185, 84, 0.35);
+      color: #6ef09c;
+    }
+
+    /* Major Barkley Sound & Radio Deck (Persistent across all tabs) */
+    .music-deck {
+      background: linear-gradient(135deg, #161b26 0%, #0e121a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .deck-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .deck-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eq-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(245, 183, 0, 0.14);
+      border: 1px solid rgba(245, 183, 0, 0.35);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    .deck-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .deck-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .deck-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .deck-sliders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      align-items: center;
+      background: rgba(8, 10, 15, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .slider-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .slider-item input[type="range"] {
+      width: 105px;
+      padding: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .track-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .track-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .track-chip.active {
+      background: var(--accent-soft);
+      border-color: rgba(245, 183, 0, 0.45);
+      color: #ffd447;
+    }
+
+    /* Section Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 8px;
+      background: #0c0f16;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .panel {
+      display: none;
+      padding: 18px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    /* Super Reel Player */
+    .theater-box {
+      background: #080a0f;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .video-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #050609;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gate-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 10, 15, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 10px;
+    }
+
+    .gate-overlay.visible {
+      display: flex;
+    }
+
+    .gate-overlay h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .gate-overlay p {
+      margin: 0;
+      max-width: 400px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .theater-meta {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .theater-meta h2 {
+      margin: 0 0 3px;
+      font-size: 1.08rem;
+    }
+
+    .theater-meta p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      border-radius: 9px;
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-active-mode {
+      background: rgba(34, 211, 238, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--cyan);
+    }
+
+    /* Chapter / Super-Cut Playlist */
+    .section-title {
+      margin: 18px 0 10px;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-title span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .chapter-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .chapter-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .chapter-card.active {
+      border-color: var(--accent);
+      background: var(--surface-3);
+    }
+
+    .chapter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .chapter-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .chapter-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Visual Showcase + Postcards */
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      background: #090c12;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .thumb-btn {
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--surface-2);
+      cursor: pointer;
+      aspect-ratio: 16 / 10;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--accent);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .postcard-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .pc-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .pc-tile.selected {
+      border-color: var(--accent);
+    }
+
+    .pc-tile img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pc-tile .pc-label {
+      padding: 7px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* Sign Up / Member Access Form */
+    .form-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    input[type="text"], input[type="email"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0c1017;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .stat-box span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .status-log {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #0c1017;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .status-log code {
+      color: var(--cyan);
+      font-size: 0.75rem;
+    }
+
+    .admin-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #0c1017;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .admin-row-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .admin-row-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .passcode-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 12px;
+      background: #0c1017;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .passcode-box input[type="password"] {
+      flex: 1 1 180px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-box">
+        <div class="brand-mark">GC</div>
+        <div>
+          <div class="brand-title">The Game Changer</div>
+          <div class="brand-sub">Super Reel · @MajorBarkley Audio · Root Repo Ready</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="pill pill-gold" id="member-pill">Guest Viewer</span>
+        <span class="pill pill-green" id="balance-pill">$1,340.00</span>
+      </div>
+    </header>
+
+    <!-- MAJOR BARKLEY SOUND & VIDEO SYNC DECK -->
+    <section class="music-deck" aria-label="Major Barkley Music Deck">
+      <div class="deck-top">
+        <div class="deck-info">
+          <div class="eq-badge">&#9835;</div>
+          <div>
+            <div class="deck-title" id="track-title">Major Barkley — Golden Dagger Anthem</div>
+            <div class="deck-sub" id="track-sub">Source: video_1.mp4 (Barkley Golden Dagger) · Synced with Video</div>
+          </div>
+        </div>
+        <div class="deck-controls">
+          <button class="btn btn-sm btn-gold" type="button" id="music-toggle-btn">&#9654; Play Music</button>
+          <button class="btn btn-sm btn-dark" type="button" id="music-next-btn">Next Track</button>
+          <button class="btn btn-sm btn-active-mode" type="button" id="sync-mode-btn" title="Choose how Major Barkley music interacts with video playback">
+            Sync: Auto-Mix
+          </button>
+        </div>
+      </div>
+
+      <div class="deck-sliders">
+        <div class="slider-item">
+          <span>Music Vol</span>
+          <input id="music-vol" type="range" min="0" max="1" step="0.05" value="0.65" />
+        </div>
+        <div class="slider-item">
+          <span>Video Audio</span>
+          <input id="video-vol" type="range" min="0" max="1" step="0.05" value="0.85" />
+        </div>
+        <div class="slider-item">
+          <span>@MajorBarkley</span>
+          <a href="https://www.youtube.com/@MajorBarkley" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;font-weight:800;">Channel &nearr;</a>
+        </div>
+      </div>
+
+      <div class="track-strip" id="track-strip"></div>
+      <!-- Hidden HTML5 audio element capable of playing standalone .mp3/.m4a OR extracting audio directly from your root .mp4 files -->
+      <audio id="barkley-audio" preload="metadata"></audio>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" aria-label="Primary Sections">
+      <button class="tab-btn active" type="button" data-tab="watch">Watch Reel</button>
+      <button class="tab-btn" type="button" data-tab="visuals">Visuals &amp; Cards</button>
+      <button class="tab-btn" type="button" data-tab="signup">Sign Up / VIP</button>
+      <button class="tab-btn" type="button" data-tab="earn">Earn &amp; Refer</button>
+      <button class="tab-btn" type="button" data-tab="admin">Admin</button>
+    </nav>
+
+    <!-- TAB 1: SUPER REEL / MOVIE THEATER -->
+    <section class="panel active" id="panel-watch">
+      <div class="theater-box">
+        <div class="video-stage">
+          <video id="super-video" controls playsinline preload="metadata"></video>
+          <div class="gate-overlay" id="gate-overlay">
+            <h3>Member Access Required for Full &amp; VIP Cuts</h3>
+            <p>Sign up free in 10 seconds (or unlock VIP) to watch full-length reels, 3025 drops, and member chapters.</p>
+            <button class="btn btn-gold" type="button" id="gate-signup-btn">Sign Up Free Now</button>
+          </div>
+        </div>
+        <div class="theater-meta">
+          <div>
+            <h2 id="reel-title">Super Cut 01: Major Barkley &amp; Game Changer Circuit</h2>
+            <p id="reel-desc">Combined action cut: neon wave riding, sky ramps, postcard invites, and Mars launch.</p>
+          </div>
+          <span class="pill pill-gold" id="reel-tier-badge">SUPER REEL</span>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button class="btn btn-gold" type="button" id="play-super-btn">Play Super Reel + Music</button>
+        <button class="btn btn-dark" type="button" id="next-chapter-btn">Next Chapter &rarr;</button>
+        <button class="btn btn-dark" type="button" id="open-signup-tab-btn">Member Sign Up</button>
+      </div>
+
+      <div class="section-title">
+        <strong>Super Reel Chapters &amp; Clips</strong>
+        <span>Root URLs: https://overoddz.github.io/Thegamechanger/</span>
+      </div>
+
+      <div class="chapter-list" id="chapter-list"></div>
+    </section>
+
+    <!-- TAB 2: VISUAL STAGE & POSTCARDS -->
+    <section class="panel" id="panel-visuals">
+      <div class="hero-visual">
+        <img id="stage-hero-img" alt="Visual showcase preview" />
+      </div>
+      <div class="thumb-grid" id="stage-thumbs"></div>
+
+      <div class="section-title">
+        <strong>Interactive Postcard Decks</strong>
+        <span>Tap to preview</span>
+      </div>
+      <div class="postcard-row" id="stage-postcards"></div>
+
+      <div class="controls-row">
+        <button class="btn btn-green" type="button" id="postcard-share-btn">Send Postcard &amp; Earn 3%</button>
+        <button class="btn btn-dark" type="button" id="copy-postcard-link-btn">Copy Postcard Link</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: SIGN UP & MEMBER ACCESS -->
+    <section class="panel" id="panel-signup">
+      <div class="form-card">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:1.1rem;">Join The Game Changer</h2>
+          <p style="margin:0;font-size:0.82rem;color:var(--muted);">Create a free member profile or activate VIP access to unlock member reels, referral links, and postcard credits.</p>
+        </div>
+
+        <form id="signup-form" style="display:grid;gap:11px;">
+          <div class="field-group">
+            <label for="member-name">Display Name / Racer Tag</label>
+            <input id="member-name" type="text" placeholder="e.g. MajorBarkleyFan" required />
+          </div>
+
+          <div class="field-group">
+            <label for="member-email">Email</label>
+            <input id="member-email" type="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="field-group">
+            <label for="member-plan">Access Tier</label>
+            <select id="member-plan">
+              <option value="Member Free">Free Member (Unlocks Member Reels + Ref Link)</option>
+              <option value="VIP Pass">VIP Access (Unlocks All Clips + Bonus Points)</option>
+            </select>
+          </div>
+
+          <button class="btn btn-gold" type="submit">Create Account &amp; Unlock Theater</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 4: EARN, REFERRALS & LEADERBOARD -->
+    <section class="panel" id="panel-earn">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <strong id="stat-points">100 pts</strong>
+          <span>Race &amp; Postcard Points</span>
+        </div>
+        <div class="stat-box">
+          <strong id="stat-refs">0</strong>
+          <span>Referral Shares</span>
+        </div>
+        <div class="stat-box">
+          <strong>88% / 3%</strong>
+          <span>Seller / Postcard Split</span>
+        </div>
+      </div>
+
+      <div class="form-card" style="margin-top:12px;">
+        <div class="field-group">
+          <label for="ref-link-output">Your Referral &amp; Postcard Share Link</label>
+          <input id="ref-link-output" type="text" readonly value="https://overoddz.github.io/Thegamechanger/?ref=GUEST" />
+        </div>
+        <div class="controls-row" style="margin-top:2px;">
+          <button class="btn btn-green" type="button" id="track-referral-btn">Simulate Referral (+$255 &amp; +50 pts)</button>
+          <button class="btn btn-dark" type="button" id="copy-ref-btn">Copy Link</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ADMIN CONTROL CENTER -->
+    <section class="panel" id="panel-admin">
+      <div class="form-card">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:1.1rem;">Site Admin Controls</h2>
+          <p style="margin:0;font-size:0.82rem;color:var(--muted);">Enter your admin password to unlock video lock controls, session tier switches, and point adjustments.</p>
+        </div>
+
+        <div id="admin-lock-gate" class="passcode-box">
+          <input id="admin-pass-input" type="password" placeholder="Enter admin password" autocomplete="off" />
+          <button class="btn btn-sm btn-gold" type="button" id="admin-unlock-gate-btn">Unlock Admin</button>
+        </div>
+
+        <div id="admin-controls-body" style="display:none;gap:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="pill pill-green">Admin Unlocked</span>
+            <button class="btn btn-sm btn-dark" type="button" id="admin-lock-btn">Lock Admin</button>
+          </div>
+
+          <div class="controls-row" style="margin-top:0;">
+            <button class="btn btn-sm btn-gold" type="button" id="admin-unlock-all-btn">Unlock All Videos (Demo)</button>
+            <button class="btn btn-sm btn-dark" type="button" id="admin-reset-guest-btn">Reset to Guest</button>
+            <button class="btn btn-sm btn-green" type="button" id="admin-add-pts-btn">+500 Bonus Pts</button>
+          </div>
+
+          <div class="section-title" style="margin:8px 0 4px;">
+            <strong>Video Access &amp; Lock Manager</strong>
+            <span id="admin-clip-count">10 clips</span>
+          </div>
+          <div id="admin-clip-list" style="display:grid;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-log" id="status-log">
+      Ready. Active root: <code>https://overoddz.github.io/Thegamechanger/</code>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ROOT ASSET CONFIGURATION
+     * All files resolve directly from:
+     * https://overoddz.github.io/Thegamechanger/<filename>
+     */
+    const ROOT_BASE = "https://overoddz.github.io/Thegamechanger/";
+
+    /**
+     * MAJOR BARKLEY SOUNDTRACK & AUDIO TRACKS
+     * Works with standalone audio files (.mp3/.m4a) OR directly plays the audio stream
+     * from your uploaded Major Barkley .mp4 videos in the repository root.
+     */
+    const BARKLEY_TRACKS = [
+      {
+        id: "golden-dagger",
+        title: "Major Barkley — Golden Dagger Anthem",
+        file: "video_1.mp4",
+        fallbackFile: "major-barkley-1.mp3",
+        sourceLabel: "Barkley Golden Dagger Soundtrack"
+      },
+      {
+        id: "money-for-nothing-riff",
+        title: "Major Barkley — Heavy Riff & Stack of TVs",
+        file: "video_3.mp4",
+        fallbackFile: "major-barkley-2.mp3",
+        sourceLabel: "Promo Riff & Guitar Track"
+      },
+      {
+        id: "circuit-3025",
+        title: "Major Barkley — 3025 Circuit Beat",
+        file: "video_2.mp4",
+        fallbackFile: "major-barkley-3.mp3",
+        sourceLabel: "3025 Upgrade Theme"
+      },
+      {
+        id: "sky-ramps-theme",
+        title: "Major Barkley — Sky Ramps & Mars Ride",
+        file: "video_5.mp4",
+        fallbackFile: "major-barkley-4.mp3",
+        sourceLabel: "Race Circuit Soundtrack"
+      }
+    ];
+
+    const REEL_CLIPS = [
+      {
+        id: "super-cut",
+        title: "Super Cut: Major Barkley & Game Changer",
+        file: "video_1.mp4",
+        trackIdx: 0,
+        badge: "SUPER REEL",
+        gated: false,
+        desc: "Full feature showcase: neon wave riding, sky ramps, postcard drops, and Mars circuit."
+      },
+      {
+        id: "drops-3025",
+        title: "3025 Drops & Live Circuit",
+        file: "video_2.mp4",
+        trackIdx: 2,
+        badge: "FREE",
+        gated: false,
+        desc: "Unlock 3025 drops, live racer chat, and postcard circuit rewards."
+      },
+      {
+        id: "riff-promo",
+        title: "Heavy Riff & Postcard Stack",
+        file: "video_3.mp4",
+        trackIdx: 1,
+        badge: "FREE",
+        gated: false,
+        desc: "Guitar riff intro, postcard drop, and live marketplace showcase."
+      },
+      {
+        id: "postcard-hook",
+        title: "Postcard Drop & Invite Hook",
+        file: "video_4.mp4",
+        trackIdx: 0,
+        badge: "MEMBER",
+        gated: true,
+        desc: "Claim your postcard promo and watch the 3D flip reveal."
+      },
+      {
+        id: "sky-ramps",
+        title: "Don't Just Read It — Ride It",
+        file: "video_5.mp4",
+        trackIdx: 3,
+        badge: "MEMBER",
+        gated: true,
+        desc: "Collect coins, hit sky ramps, and stack points even if you cross last."
+      },
+      {
+        id: "earn-3-percent",
+        title: "Game Changer Postcards (3% Share)",
+        file: "video_6.mp4",
+        trackIdx: 0,
+        badge: "FREE",
+        gated: false,
+        desc: "Share what you love and earn 3% every time your postcard creates a sale."
+      },
+      {
+        id: "how-to-earn",
+        title: "How to Earn: Garage & Referral Link",
+        file: "video_7.mp4",
+        trackIdx: 2,
+        badge: "VIP",
+        gated: true,
+        desc: "Post detailed garage listings, add images and video showcase, and share your referral link."
+      },
+      {
+        id: "seller-wins",
+        title: "88% Seller Wins — Click & Earn",
+        file: "video_8.mp4",
+        trackIdx: 1,
+        badge: "FREE",
+        gated: false,
+        desc: "Post listings, share links, and keep 88% seller wins."
+      },
+      {
+        id: "biggest-seller-2027",
+        title: "Biggest Seller 2027 Leaderboard",
+        file: "video_9.mp4",
+        trackIdx: 3,
+        badge: "VIP",
+        gated: true,
+        desc: "Compete on the leaderboard for prizes, citations, and one-on-one coaching."
+      },
+      {
+        id: "how-to-win",
+        title: "How to Win: VIN Scanner, Points & Race",
+        file: "video_10.mp4",
+        trackIdx: 0,
+        badge: "VIP",
+        gated: true,
+        desc: "Trade points for videos and boosts, invite friends for Premium, and win the race circuit."
+      }
+    ];
+
+    const VISUAL_GALLERY = [
+      { file: "yamaha-r1.jpg", label: "Yamaha R1 Listing" },
+      { file: "thumb-2.jpg", label: "Garage & VIN Showcase" },
+      { file: "thumb-3.jpg", label: "3025 Circuit & Drops" },
+      { file: "thumb-4.jpg", label: "Leaderboard & Rewards" }
+    ];
+
+    const POSTCARDS = [
+      { title: "Major Barkley", file: "postcard-1.jpg" },
+      { title: "Barnaby", file: "postcard-2.jpg" },
+      { title: "Fox Edition", file: "postcard-3.jpg" }
+    ];
+
+    // App State
+    let currentClipIdx = 0;
+    let currentTrackIdx = 0;
+    let currentVisualIdx = 0;
+    let selectedPostcardIdx = 0;
+    let memberTier = "Guest";
+    let memberHandle = "GUEST";
+    let balance = 1340.0;
+    let points = 100;
+    let referrals = 0;
+
+    // Sync Modes:
+    // "auto-mix": ducks music volume smoothly when video plays, restores when video pauses, and matches chapter track
+    // "replace-audio": mutes video audio and plays Major Barkley music track at full volume over the video
+    // "independent": music deck plays independently of the video player
+    const SYNC_MODES = ["auto-mix", "replace-audio", "independent"];
+    const SYNC_LABELS = {
+      "auto-mix": "Sync: Auto-Mix",
+      "replace-audio": "Sync: Soundtrack Override",
+      "independent": "Sync: Independent Radio"
+    };
+    let syncModeIdx = 0;
+
+    const videoEl = document.getElementById("super-video");
+    const audioEl = document.getElementById("barkley-audio");
+    const gateOverlay = document.getElementById("gate-overlay");
+    const statusLog = document.getElementById("status-log");
+    const musicToggleBtn = document.getElementById("music-toggle-btn");
+    const syncModeBtn = document.getElementById("sync-mode-btn");
+    const musicVolInput = document.getElementById("music-vol");
+    const videoVolInput = document.getElementById("video-vol");
+
+    function rootUrl(filename) {
+      return `${ROOT_BASE}${filename}`;
+    }
+
+    function setLog(msg) {
+      statusLog.innerHTML = msg;
+    }
+
+    function currentSyncMode() {
+      return SYNC_MODES[syncModeIdx];
+    }
+
+    function applyAudioBalance(isVideoPlaying) {
+      const mode = currentSyncMode();
+      const baseMusicVol = parseFloat(musicVolInput.value);
+      const baseVideoVol = parseFloat(videoVolInput.value);
+
+      if (mode === "replace-audio") {
+        videoEl.muted = true;
+        audioEl.volume = baseMusicVol;
+      } else if (mode === "auto-mix") {
+        videoEl.muted = false;
+        videoEl.volume = baseVideoVol;
+        audioEl.volume = isVideoPlaying ? Math.min(baseMusicVol, 0.25) : baseMusicVol;
+      } else {
+        videoEl.muted = false;
+        videoEl.volume = baseVideoVol;
+        audioEl.volume = baseMusicVol;
+      }
+    }
+
+    function loadTrack(idx, autoplay = false) {
+      currentTrackIdx = (idx + BARKLEY_TRACKS.length) % BARKLEY_TRACKS.length;
+      const track = BARKLEY_TRACKS[currentTrackIdx];
+      document.getElementById("track-title").textContent = track.title;
+      document.getElementById("track-sub").textContent = `${track.sourceLabel} · ${track.file}`;
+
+      document.querySelectorAll(".track-chip").forEach((chip, i) => {
+        chip.classList.toggle("active", i === currentTrackIdx);
+      });
+
+      audioEl.dataset.triedFallback = "false";
+      audioEl.src = rootUrl(track.file);
+      audioEl.load();
+      applyAudioBalance(!videoEl.paused);
+
+      if (autoplay) {
+        audioEl.play().then(() => {
+          musicToggleBtn.innerHTML = "&#10074;&#10074; Pause Music";
+        }).catch(() => {});
+      }
+    }
+
+    audioEl.addEventListener("error", () => {
+      const track = BARKLEY_TRACKS[currentTrackIdx];
+      if (audioEl.dataset.triedFallback !== "true" && track.fallbackFile) {
+        audioEl.dataset.triedFallback = "true";
+        audioEl.src = rootUrl(track.fallbackFile);
+        audioEl.load();
+        return;
+      }
+      setLog(`Audio track waiting on root file: <code>${rootUrl(track.file)}</code> (or <code>${track.fallbackFile}</code>).`);
+    });
+
+    audioEl.addEventListener("ended", () => {
+      loadTrack(currentTrackIdx + 1, true);
+    });
+
+    // Build Major Barkley Track Chips
+    const trackStripEl = document.getElementById("track-strip");
+    BARKLEY_TRACKS.forEach((track, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `track-chip${idx === 0 ? " active" : ""}`;
+      btn.textContent = track.title.replace("Major Barkley — ", "");
+      btn.addEventListener("click", () => loadTrack(idx, true));
+      trackStripEl.appendChild(btn);
+    });
+
+    musicToggleBtn.addEventListener("click", () => {
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          musicToggleBtn.innerHTML = "&#10074;&#10074; Pause Music";
+          setLog(`Playing Major Barkley audio: <code>${audioEl.src}</code>`);
+        }).catch(() => {
+          setLog(`Click Play again after uploading <code>${BARKLEY_TRACKS[currentTrackIdx].file}</code> to root.`);
+        });
+      } else {
+        audioEl.pause();
+        musicToggleBtn.innerHTML = "&#9654; Play Music";
+      }
+    });
+
+    document.getElementById("music-next-btn").addEventListener("click", () => {
+      loadTrack(currentTrackIdx + 1, !audioEl.paused);
+    });
+
+    syncModeBtn.addEventListener("click", () => {
+      syncModeIdx = (syncModeIdx + 1) % SYNC_MODES.length;
+      const mode = currentSyncMode();
+      syncModeBtn.textContent = SYNC_LABELS[mode];
+      applyAudioBalance(!videoEl.paused);
+      setLog(`Audio sync mode set to <strong>${SYNC_LABELS[mode]}</strong>.`);
+    });
+
+    musicVolInput.addEventListener("input", () => applyAudioBalance(!videoEl.paused));
+    videoVolInput.addEventListener("input", () => applyAudioBalance(!videoEl.paused));
+
+    // Sync video playback with Major Barkley audio deck
+    videoEl.addEventListener("play", () => {
+      const mode = currentSyncMode();
+      applyAudioBalance(true);
+      if (mode === "replace-audio" && audioEl.paused) {
+        audioEl.play().then(() => {
+          musicToggleBtn.innerHTML = "&#10074;&#10074; Pause Music";
+        }).catch(() => {});
+      }
+    });
+
+    videoEl.addEventListener("pause", () => {
+      applyAudioBalance(false);
+    });
+
+    videoEl.addEventListener("ended", () => {
+      applyAudioBalance(false);
+      loadClip(currentClipIdx + 1, true);
+    });
+
+    function svgFallback(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <rect width="800" height="500" fill="#101520"/>
+        <rect x="36" y="36" width="728" height="428" rx="20" fill="none" stroke="#f5b700" stroke-opacity="0.4" stroke-width="2"/>
+        <text x="50%" y="47%" dominant-baseline="middle" text-anchor="middle" fill="#f5f7fb" font-family="system-ui, sans-serif" font-size="28" font-weight="800">${label}</text>
+        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#96a4b8" font-family="monospace" font-size="16">Root path: /Thegamechanger/${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tabName}`));
+    }
+
+    function canWatch(clip) {
+      if (!clip.gated) return true;
+      return memberTier === "Member Free" || memberTier === "VIP Pass";
+    }
+
+    function loadClip(idx, autoplay = false) {
+      currentClipIdx = (idx + REEL_CLIPS.length) % REEL_CLIPS.length;
+      const clip = REEL_CLIPS[currentClipIdx];
+      const url = rootUrl(clip.file);
+
+      document.getElementById("reel-title").textContent = clip.title;
+      document.getElementById("reel-desc").textContent = clip.desc;
+      document.getElementById("reel-tier-badge").textContent = clip.badge;
+
+      document.querySelectorAll(".chapter-card").forEach((card, i) => {
+        card.classList.toggle("active", i === currentClipIdx);
+      });
+
+      if (typeof clip.trackIdx === "number" && currentSyncMode() !== "independent") {
+        loadTrack(clip.trackIdx, !audioEl.paused);
+      }
+
+      if (!canWatch(clip)) {
+        videoEl.pause();
+        videoEl.removeAttribute("src");
+        gateOverlay.classList.add("visible");
+        setLog(`Locked (${clip.badge}): Sign up free to watch <code>${url}</code>.`);
+        return;
+      }
+
+      gateOverlay.classList.remove("visible");
+      videoEl.src = url;
+      videoEl.load();
+      setLog(`Loaded clip: <code>${url}</code>`);
+      if (autoplay) {
+        videoEl.play().catch(() => {});
+      }
+    }
+
+    videoEl.addEventListener("error", () => {
+      if (!videoEl.src) return;
+      const clip = REEL_CLIPS[currentClipIdx];
+      setLog(`Video file not yet uploaded to root: <code>${rootUrl(clip.file)}</code> — upload <code>${clip.file}</code> to <code>Thegamechanger/</code> root to stream.`);
+    });
+
+    // Build Chapter Cards
+    const chapterListEl = document.getElementById("chapter-list");
+    REEL_CLIPS.forEach((clip, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `chapter-card${idx === 0 ? " active" : ""}`;
+      btn.innerHTML = `
+        <div class="chapter-top"><span>#${idx + 1} · ${clip.file}</span><span>${clip.badge}</span></div>
+        <div class="chapter-title">${clip.title}</div>
+        <div class="chapter-desc">${clip.desc}</div>
+      `;
+      btn.addEventListener("click", () => loadClip(idx, true));
+      chapterListEl.appendChild(btn);
+    });
+
+    // Visual Gallery & Postcards
+    const stageHeroImg = document.getElementById("stage-hero-img");
+    const stageThumbsEl = document.getElementById("stage-thumbs");
+    const stagePostcardsEl = document.getElementById("stage-postcards");
+
+    function bindImg(img, file) {
+      const url = rootUrl(file);
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = svgFallback(file);
+      };
+      img.src = url;
+    }
+
+    function selectVisual(idx) {
+      currentVisualIdx = (idx + VISUAL_GALLERY.length) % VISUAL_GALLERY.length;
+      const item = VISUAL_GALLERY[currentVisualIdx];
+      bindImg(stageHeroImg, item.file);
+      document.querySelectorAll(".thumb-btn").forEach((b, i) => b.classList.toggle("active", i === currentVisualIdx));
+      setLog(`Visual preview: <code>${rootUrl(item.file)}</code>`);
+    }
+
+    VISUAL_GALLERY.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `thumb-btn${idx === 0 ? " active" : ""}`;
+      const img = document.createElement("img");
+      img.alt = item.label;
+      bindImg(img, item.file);
+      btn.appendChild(img);
+      btn.addEventListener("click", () => selectVisual(idx));
+      stageThumbsEl.appendChild(btn);
+    });
+
+    POSTCARDS.forEach((pc, idx) => {
+      const tile = document.createElement("div");
+      tile.className = `pc-tile${idx === 0 ? " selected" : ""}`;
+      const img = document.createElement("img");
+      img.alt = pc.title;
+      bindImg(img, pc.file);
+      const label = document.createElement("div");
+      label.className = "pc-label";
+      label.textContent = pc.title;
+      tile.appendChild(img);
+      tile.appendChild(label);
+      tile.addEventListener("click", () => {
+        selectedPostcardIdx = idx;
+        document.querySelectorAll(".pc-tile").forEach((t, i) => t.classList.toggle("selected", i === idx));
+        setLog(`Selected postcard <strong>${pc.title}</strong>: <code>${rootUrl(pc.file)}</code>`);
+      });
+      stagePostcardsEl.appendChild(tile);
+    });
+
+    // Sign Up Handler
+    document.getElementById("signup-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("member-name").value.trim() || "Racer";
+      const planSelect = document.getElementById("member-plan").value;
+      memberHandle = nameInput.replace(/[^a-zA-Z0-9_-]/g, "") || "Racer";
+      memberTier = planSelect;
+      points += 150;
+
+      document.getElementById("member-pill").textContent = `${memberHandle} · ${memberTier}`;
+      document.getElementById("stat-points").textContent = `${points} pts`;
+      document.getElementById("ref-link-output").value = `https://overoddz.github.io/Thegamechanger/?ref=${memberHandle}`;
+
+      switchTab("watch");
+      loadClip(currentClipIdx, true);
+      setLog(`Welcome <strong>${memberHandle}</strong>! Unlocked <strong>${memberTier}</strong> access and added +150 pts.`);
+    });
+
+    // Referral & Share Actions
+    function creditCommission(sourceLabel) {
+      balance += 255;
+      points += 50;
+      referrals += 1;
+      document.getElementById("balance-pill").textContent = `$${balance.toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
+      document.getElementById("stat-points").textContent = `${points} pts`;
+      document.getElementById("stat-refs").textContent = String(referrals);
+      setLog(`${sourceLabel}: +$255.00 commission and +50 pts credited.`);
+    }
+
+    document.getElementById("postcard-share-btn").addEventListener("click", () => {
+      const pc = POSTCARDS[selectedPostcardIdx];
+      creditCommission(`Postcard "${pc.title}" sent`);
+    });
+
+    document.getElementById("copy-postcard-link-btn").addEventListener("click", () => {
+      const pc = POSTCARDS[selectedPostcardIdx];
+      const shareUrl = `${ROOT_BASE}?postcard=${encodeURIComponent(pc.file)}&ref=${encodeURIComponent(memberHandle)}`;
+      navigator.clipboard?.writeText(shareUrl).catch(() => {});
+      setLog(`Postcard link ready: <code>${shareUrl}</code>`);
+    });
+
+    document.getElementById("track-referral-btn").addEventListener("click", () => {
+      creditCommission("Referral share tracked");
+    });
+
+    document.getElementById("copy-ref-btn").addEventListener("click", () => {
+      const link = document.getElementById("ref-link-output").value;
+      navigator.clipboard?.writeText(link).catch(() => {});
+      setLog(`Copied referral link: <code>${link}</code>`);
+    });
+
+    // Navigation & Theater Buttons
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById("play-super-btn").addEventListener("click", () => {
+      loadClip(0, true);
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          musicToggleBtn.innerHTML = "&#10074;&#10074; Pause Music";
+        }).catch(() => {});
+      }
+    });
+    document.getElementById("next-chapter-btn").addEventListener("click", () => loadClip(currentClipIdx + 1, true));
+    document.getElementById("open-signup-tab-btn").addEventListener("click", () => switchTab("signup"));
+    document.getElementById("gate-signup-btn").addEventListener("click", () => switchTab("signup"));
+
+    // Admin Controls & Password Gate
+    const ADMIN_PASSCODE = "GC-3025-Barkley!";
+    const adminLockGateEl = document.getElementById("admin-lock-gate");
+    const adminControlsBodyEl = document.getElementById("admin-controls-body");
+    const adminPassInputEl = document.getElementById("admin-pass-input");
+    const adminClipListEl = document.getElementById("admin-clip-list");
+    let adminAuthenticated = false;
+
+    function syncAdminGate() {
+      if (!adminLockGateEl || !adminControlsBodyEl) return;
+      adminLockGateEl.style.display = adminAuthenticated ? "none" : "flex";
+      adminControlsBodyEl.style.display = adminAuthenticated ? "grid" : "none";
+    }
+
+    document.getElementById("admin-unlock-gate-btn")?.addEventListener("click", () => {
+      const entered = (adminPassInputEl?.value || "").trim();
+      if (entered === ADMIN_PASSCODE) {
+        adminAuthenticated = true;
+        if (adminPassInputEl) adminPassInputEl.value = "";
+        syncAdminGate();
+        setLog("Admin panel unlocked.");
+      } else {
+        setLog("Incorrect admin password.");
+      }
+    });
+
+    adminPassInputEl?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("admin-unlock-gate-btn")?.click();
+      }
+    });
+
+    document.getElementById("admin-lock-btn")?.addEventListener("click", () => {
+      adminAuthenticated = false;
+      syncAdminGate();
+      setLog("Admin panel locked.");
+    });
+
+    syncAdminGate();
+
+    function renderAdminClips() {
+      if (!adminClipListEl) return;
+      adminClipListEl.innerHTML = "";
+      document.getElementById("admin-clip-count").textContent = `${REEL_CLIPS.length} clips`;
+
+      REEL_CLIPS.forEach((clip, idx) => {
+        const row = document.createElement("div");
+        row.className = "admin-row";
+        row.innerHTML = `
+          <div>
+            <div class="admin-row-title">#${idx + 1} · ${clip.title}</div>
+            <div class="admin-row-sub"><code>${clip.file}</code> · Current: <strong>${clip.badge}</strong> (${clip.gated ? "Locked" : "Open"})</div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-sm btn-dark" type="button" data-action="cycle" data-idx="${idx}">Cycle Tier</button>
+            <button class="btn btn-sm btn-gold" type="button" data-action="load" data-idx="${idx}">Load</button>
+          </div>
+        `;
+        adminClipListEl.appendChild(row);
+      });
+    }
+
+    adminClipListEl?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.idx, 10);
+      const clip = REEL_CLIPS[idx];
+      if (!clip) return;
+
+      if (btn.dataset.action === "cycle") {
+        const order = [
+          { badge: "FREE", gated: false },
+          { badge: "MEMBER", gated: true },
+          { badge: "VIP", gated: true }
+        ];
+        const curPos = order.findIndex((o) => o.badge === clip.badge);
+        const next = order[(curPos + 1) % order.length];
+        clip.badge = next.badge;
+        clip.gated = next.gated;
+        renderAdminClips();
+        loadClip(currentClipIdx, false);
+        setLog(`Admin updated <strong>${clip.title}</strong> to <strong>${clip.badge}</strong>.`);
+      } else if (btn.dataset.action === "load") {
+        switchTab("watch");
+        loadClip(idx, true);
+      }
+    });
+
+    document.getElementById("admin-unlock-all-btn")?.addEventListener("click", () => {
+      memberTier = "VIP Pass";
+      memberHandle = "ADMIN";
+      document.getElementById("member-pill").textContent = "ADMIN · VIP Pass";
+      document.getElementById("ref-link-output").value = `${ROOT_BASE}?ref=ADMIN`;
+      loadClip(currentClipIdx, false);
+      setLog("Admin unlocked all VIP &amp; Member videos for this session.");
+    });
+
+    document.getElementById("admin-reset-guest-btn")?.addEventListener("click", () => {
+      memberTier = "Guest";
+      memberHandle = "GUEST";
+      document.getElementById("member-pill").textContent = "Guest Viewer";
+      document.getElementById("ref-link-output").value = `${ROOT_BASE}?ref=GUEST`;
+      loadClip(currentClipIdx, false);
+      setLog("Reset viewer session back to <strong>Guest</strong>.");
+    });
+
+    document.getElementById("admin-add-pts-btn")?.addEventListener("click", () => {
+      points += 500;
+      document.getElementById("stat-points").textContent = `${points} pts`;
+      setLog("Admin credited <strong>+500 pts</strong>.");
+    });
+
+    renderAdminClips();
+
+    // Init
+    loadTrack(0, false);
+    loadClip(0, false);
+    selectVisual(0);
+  </script>
+</body>
+</html>
