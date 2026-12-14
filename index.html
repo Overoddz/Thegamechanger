@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Ghost of Sunrise: Game Changer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --paper-bg: #060811;
+            --paper-card: rgba(10, 15, 28, 0.88);
+            --paper-ink: #f8fafc;
+            --paper-muted: #94a3b8;
+            --paper-line: rgba(255, 138, 43, 0.36);
+            --brand-vermilion: #f97316;
+            --brand-gold: #ffb830;
+            --brand-teal: #22d3ee;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--paper-bg);
+            color: var(--paper-ink);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .font-editorial {
+            font-family: 'Instrument Serif', Georgia, serif;
+        }
+
+        .font-ui {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .hud-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 12px 16px;
+        }
+
+        .hud-interactive {
+            pointer-events: auto;
+        }
+
+        .hud-panel {
+            background: var(--paper-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--paper-line);
+            border-radius: 16px;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            color: var(--paper-ink);
+        }
+
+        .arcade-btn {
+            transition: all 0.14s ease;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--paper-ink);
+        }
+
+        .arcade-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--brand-gold);
+        }
+
+        .arcade-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .arcade-btn.active {
+            background: linear-gradient(135deg, rgba(255, 123, 28, 0.38), rgba(255, 184, 48, 0.2));
+            border-color: var(--brand-gold);
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(255, 123, 28, 0.35);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ea580c, #f97316, #fbbf24);
+            color: #ffffff;
+            border-color: rgba(255, 230, 175, 0.55);
+            box-shadow: 0 6px 22px rgba(249, 115, 22, 0.45);
+        }
+
+        .btn-cyan {
+            background: linear-gradient(135deg, #0284c7, #06b6d4, #22d3ee);
+            color: #ffffff;
+            border-color: rgba(165, 243, 252, 0.55);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.38);
+        }
+
+        .era-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--paper-muted);
+            cursor: pointer;
+            transition: all 0.16s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .era-pill:hover {
+            border-color: var(--brand-gold);
+            color: #ffffff;
+        }
+
+        .era-pill.active {
+            color: #ffffff;
+            border-color: var(--brand-teal);
+            background: rgba(8, 145, 178, 0.4);
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.3);
+        }
+
+        .arcade-btn {
+            transition: all 0.14s ease;
+            border: 1.5px solid var(--paper-line);
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--paper-card);
+            color: var(--paper-ink);
+        }
+
+        .arcade-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--brand-vermilion);
+        }
+
+        .arcade-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .arcade-btn.active {
+            background: #ffedd5;
+            border-color: var(--brand-vermilion);
+            color: #9a3412;
+        }
+
+        .btn-orange {
+            background: var(--brand-vermilion);
+            color: #fffdf9;
+            border-color: #9a3412;
+            box-shadow: 0 4px 12px rgba(194, 65, 12, 0.24);
+        }
+
+        .btn-cyan {
+            background: var(--brand-teal);
+            color: #f0fdfa;
+            border-color: #115e59;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+        }
+
+        .era-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--paper-line);
+            background: #f2ece1;
+            color: var(--paper-muted);
+            cursor: pointer;
+            transition: all 0.16s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .era-pill:hover {
+            border-color: var(--brand-vermilion);
+            color: var(--paper-ink);
+        }
+
+        .era-pill.active {
+            color: #fffdf9;
+            border-color: var(--brand-teal);
+            background: var(--brand-teal);
+        }
+
+        @keyframes mascotFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes warpFlash {
+            0% { opacity: 0; }
+            45% { opacity: 0.85; }
+            100% { opacity: 0; }
+        }
+
+        .mascot-hero-float {
+            animation: mascotFloat 3.2s ease-in-out infinite;
+        }
+
+        .warp-overlay-active {
+            animation: warpFlash 0.55s ease-out forwards;
+        }
+
+        .mascot-intro-frame {
+            background:
+                radial-gradient(circle at 50% 26%, rgba(251, 146, 60, 0.32), transparent 58%),
+                radial-gradient(circle at 50% 80%, rgba(34, 211, 238, 0.18), rgba(10, 15, 28, 0.96) 78%);
+            border: 1px solid rgba(255, 184, 48, 0.42);
+        }
+
+        .toast-banner {
+            position: fixed;
+            top: 76px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            z-index: 50;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 184, 48, 0.55);
+            background: rgba(15, 23, 42, 0.94);
+            color: #fef3c7;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .meter-track {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(30, 41, 59, 0.92);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .meter-fill-boost {
+            height: 100%;
+            background: linear-gradient(90deg, #06b6d4, #67e8f9);
+            transition: width 0.1s linear;
+        }
+
+        .meter-fill-flame {
+            height: 100%;
+            background: linear-gradient(90deg, #ea580c, #fbbf24);
+            transition: width 0.1s linear;
+        }
+
+        .radio-eq {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+
+        .radio-eq span {
+            width: 3px;
+            background: var(--brand-gold);
+            border-radius: 2px;
+            animation: eqBounce 0.8s infinite ease-in-out;
+        }
+
+        .radio-eq span:nth-child(2) { animation-delay: 0.15s; height: 100%; }
+        .radio-eq span:nth-child(3) { animation-delay: 0.3s; height: 65%; }
+        .radio-eq span:nth-child(1) { height: 45%; }
+
+        .radio-eq.paused span {
+            animation: none;
+            height: 3px;
+            opacity: 0.4;
+        }
+
+        @keyframes eqBounce {
+            0%, 100% { height: 3px; }
+            50% { height: 12px; }
+        }
+
+        .postcard-card {
+            background: linear-gradient(145deg, rgba(24, 32, 52, 0.97), rgba(10, 15, 28, 0.99));
+            border: 1px solid rgba(255, 184, 48, 0.48);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(34, 211, 238, 0.16);
+        }
+
+        .postmark-stamp {
+            border: 2px dashed rgba(255, 138, 43, 0.8);
+            transform: rotate(-5deg);
+            color: #fb923c;
+        }
+    </style>
+</head>
+<body>
+    <!-- 2D Editorial Corridor Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Portal Warp Flash Layer -->
+    <div id="portal-warp-flash" class="pointer-events-none fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm">
+        <div class="font-editorial italic text-3xl sm:text-4xl text-amber-300 px-6 py-2 border-y-2 border-orange-400">
+            Corridor Shift — 3025 ↔ 1888–1981
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-banner">Sunrise Corridor Ready</div>
+
+    <!-- INTRO OVERLAY -->
+    <div id="intro-overlay" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="hud-panel max-w-2xl w-full p-5 sm:p-6 my-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <!-- Mascot Artwork Column -->
+                <div class="md:col-span-5 flex flex-col items-center justify-center">
+                    <div class="relative mascot-intro-frame rounded-2xl p-4 w-full max-w-[235px] flex items-center justify-center overflow-hidden">
+                        <svg viewBox="0 0 260 320" class="relative z-10 w-full h-auto mascot-hero-float" role="img" aria-label="Game Changer Ghost Mascot">
+                            <!-- Clean Editorial Ghost Mascot with Cap & Flame Tail -->
+                            <path d="M68 150 C48 114, 36 86, 30 62 L52 56 C58 80, 68 106, 82 132 Z" fill="#fffdf9" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
+                            <ellipse cx="40" cy="58" rx="16" ry="7" transform="rotate(-12 40 58)" fill="#c2410c" stroke="#18181b" stroke-width="4" />
+                            <path d="M24 52 L14 24 C12 19, 20 17, 22 22 L30 44 L31 16 C31 11, 39 11, 39 16 L39 44 L47 19 C49 14, 56 16, 54 22 L47 46 L59 30 C62 26, 68 30, 65 35 L52 55 C46 62, 30 62, 24 52 Z" fill="#fffdf9" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
+
+                            <path d="M192 150 C212 114, 224 86, 230 62 L208 56 C202 80, 192 106, 178 132 Z" fill="#fffdf9" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
+                            <ellipse cx="220" cy="58" rx="16" ry="7" transform="rotate(12 220 58)" fill="#c2410c" stroke="#18181b" stroke-width="4" />
+                            <path d="M236 52 L246 24 C248 19, 240 17, 238 22 L230 44 L229 16 C229 11, 221 11, 221 16 L221 44 L213 19 C211 14, 204 16, 206 22 L213 46 L201 30 C198 26, 192 30, 195 35 L208 55 C214 62, 230 62, 236 52 Z" fill="#fffdf9" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
+
+                            <path d="M82 84 C82 58, 178 58, 178 84 L188 166 C195 204, 214 234, 228 254 C208 254, 194 244, 186 232 C188 258, 194 280, 208 296 C182 294, 166 276, 158 254 C152 280, 142 300, 130 310 C118 298, 112 278, 108 254 C98 278, 78 294, 54 298 C68 278, 74 256, 74 230 C64 244, 50 254, 32 254 C46 234, 65 204, 72 166 Z" fill="#fffdf9" stroke="#18181b" stroke-width="5.5" stroke-linejoin="round" />
+
+                            <!-- Flame Tail Accents -->
+                            <path d="M88 232 C80 260, 68 280, 58 292 C78 288, 92 270, 98 246 Z" fill="#c2410c" />
+                            <path d="M172 232 C180 260, 192 280, 202 292 C182 288, 168 270, 162 246 Z" fill="#c2410c" />
+
+                            <!-- Expressive Eyes & Tongue -->
+                            <path d="M90 112 L120 120" stroke="#18181b" stroke-width="5.5" stroke-linecap="round" />
+                            <path d="M170 112 L140 120" stroke="#18181b" stroke-width="5.5" stroke-linecap="round" />
+                            <ellipse cx="109" cy="126" rx="8" ry="10" fill="#18181b" />
+                            <circle cx="106.5" cy="122.5" r="3" fill="#fffdf9" />
+                            <ellipse cx="151" cy="126" rx="8" ry="10" fill="#18181b" />
+                            <circle cx="148.5" cy="122.5" r="3" fill="#fffdf9" />
+                            <path d="M96 146 C116 158, 146 156, 164 140" fill="none" stroke="#18181b" stroke-width="4.8" stroke-linecap="round" />
+                            <path d="M134 151 C136 169, 153 170, 155 152 Z" fill="#e11d48" stroke="#18181b" stroke-width="3.8" />
+
+                            <!-- Chest Label -->
+                            <text x="130" y="186" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="1" fill="#c2410c">GAME CHANGER</text>
+
+                            <!-- Cap & Crest -->
+                            <path d="M78 86 C78 48, 182 48, 182 86 Z" fill="#57534e" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
+                            <path d="M68 84 C100 98, 152 98, 186 82 C170 75, 102 74, 68 84 Z" fill="#292524" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
+                            <rect x="115" y="56" width="30" height="22" rx="4" fill="#c2410c" stroke="#18181b" stroke-width="3.5" />
+                            <text x="130" y="71" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="#fffdf9">GC</text>
+                        </svg>
+                    </div>
+                    <div class="mt-2 text-xs font-semibold text-slate-400 text-center">
+                        Ghost of Sunrise • Game Changer
+                    </div>
+                </div>
+
+                <!-- Title & Launch Column -->
+                <div class="md:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-orange-500/15 border border-orange-400/40 text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2">
+                        <span>3025 ↔ 1888–1981 Corridor</span>
+                    </div>
+                    <h1 class="font-editorial text-3xl sm:text-4xl text-white leading-none">
+                        The Ghost of Sunrise: <span class="italic text-amber-400">Game Changer</span>
+                    </h1>
+                    <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        A portal run across <strong class="text-cyan-300">3025</strong>, <strong class="text-amber-300">Robert Moses's 1888–1981 Long Island</strong> parkways, and <strong class="text-orange-300">2026 NY-27</strong> on a <strong class="text-white">3:00</strong> timer to claim your prize, e-postcard, and special mission.
+                    </p>
+
+                    <div class="mt-3 grid grid-cols-3 gap-2 text-center text-[11px]">
+                        <div class="rounded-lg bg-slate-900/80 border border-slate-700/70 p-2">
+                            <div class="font-bold text-cyan-300">A/D or ←/→</div>
+                            <div class="text-slate-400">Steer</div>
+                        </div>
+                        <div class="rounded-lg bg-slate-900/80 border border-slate-700/70 p-2">
+                            <div class="font-bold text-amber-300">Q / E or ↻</div>
+                            <div class="text-slate-400">360° Spin</div>
+                        </div>
+                        <div class="rounded-lg bg-slate-900/80 border border-slate-700/70 p-2">
+                            <div class="font-bold text-orange-400">W / SPACE</div>
+                            <div class="text-slate-400">Boost / Flame</div>
+                        </div>
+                    </div>
+
+                    <!-- Portal Stages & Add-Ons Strip -->
+                    <div class="mt-3 rounded-xl bg-slate-900/80 border border-slate-700/70 p-2.5 flex flex-col gap-2 text-[11px]">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5" id="portal-level-list">
+                            <span class="font-bold uppercase tracking-wider text-[10px] text-cyan-300 mr-1">Stages:</span>
+                            <button type="button" data-level="sunrise-causeway" data-era="3025" data-speed="44" data-spawn="0.85" class="era-pill active">1. Sunrise</button>
+                            <button type="button" data-level="moses-parkway" data-era="1888-1981" data-speed="50" data-spawn="0.72" class="era-pill">2. Moses</button>
+                            <button type="button" data-level="ny27-gridlock" data-era="2026" data-speed="56" data-spawn="0.62" class="era-pill">3. NY-27</button>
+                            <button type="button" data-level="quantum-overdrive" data-era="3025" data-speed="64" data-spawn="0.50" class="era-pill">4. Overdrive</button>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-700/70">
+                            <label class="inline-flex items-center gap-1 cursor-pointer text-slate-200">
+                                <input id="addon-twin-orbs" type="checkbox" checked class="accent-cyan-400" />
+                                <span>Twin Orbs</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1 cursor-pointer text-slate-200">
+                                <input id="addon-camera-shake" type="checkbox" checked class="accent-orange-500" />
+                                <span>Cam Pull</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1 cursor-pointer text-amber-300">
+                                <span>Audio:</span>
+                                <input id="addon-audio-file" type="file" accept="audio/*" class="max-w-[120px] text-[10px] text-slate-300" />
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex flex-wrap items-center gap-2">
+                        <button id="btn-start-intro" type="button" class="arcade-btn btn-orange px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wide">
+                            Enter Sunrise Portal (3:00) ▶
+                        </button>
+                        <button id="btn-open-sales-intro" type="button" class="arcade-btn btn-cyan px-4 py-2.5 text-xs font-bold uppercase tracking-wide">
+                            🏷️ Sales &amp; Postcards
+                        </button>
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-slate-700/70 flex flex-wrap items-center gap-2 text-[11px]">
+                        <span class="text-slate-400 uppercase tracking-wider font-bold text-[10px] mr-1">Links:</span>
+                        <a href="https://www.youtube.com/watch?v=9bVIEe8ZasA" target="_blank" rel="noopener noreferrer" class="era-pill">
+                            ♪ Dawn Patrol (YouTube) ↗
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=s19bwTt30VI" target="_blank" rel="noopener noreferrer" class="era-pill">
+                            ♪ Welcome to Leonida ↗
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=zGMdyCdCT9c" target="_blank" rel="noopener noreferrer" class="era-pill">
+                            🏛️ Robert Moses History ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP & BOTTOM HUD -->
+    <div class="hud-layer">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="hud-panel hud-interactive px-3.5 py-2.5 flex flex-col gap-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-orange-500 shadow-[0_0_10px_#ff7b1c]"></span>
+                    <div class="font-editorial text-lg sm:text-xl leading-none text-white">
+                        The Ghost of Sunrise <span class="italic text-amber-400">// Game Changer</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5" id="era-switcher">
+                    <button type="button" class="era-pill active" data-era="3025">3025 Future</button>
+                    <button type="button" class="era-pill" data-era="1888-1981">1888–1981 Moses</button>
+                    <button type="button" class="era-pill" data-era="2026">2026 NY-27</button>
+                    <span class="hidden sm:inline text-[10px] text-slate-400 ml-1">[Z/X Warp]</span>
+                </div>
+            </div>
+
+            <div class="hud-panel hud-interactive px-3.5 py-2.5 flex items-center gap-3 sm:gap-4">
+                <div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">Score</div>
+                    <div id="hud-score" class="text-base sm:text-lg font-extrabold text-amber-300">000000</div>
+                </div>
+                <div class="h-7 w-px bg-slate-700/80"></div>
+                <div class="min-w-[84px]">
+                    <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-cyan-300 font-bold">
+                        <span>Timer 3:00</span>
+                        <span id="hud-timer" class="text-white">03:00</span>
+                    </div>
+                    <div class="meter-track mt-1">
+                        <div id="meter-track-progress" class="meter-fill-boost" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="h-7 w-px bg-slate-700/80 hidden md:block"></div>
+                <div class="hidden md:block w-24">
+                    <div class="flex justify-between text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">
+                        <span>Boost</span>
+                        <span id="hud-boost-pct" class="text-cyan-300 font-bold">100%</span>
+                    </div>
+                    <div class="meter-track mb-1">
+                        <div id="meter-boost" class="meter-fill-boost" style="width: 100%;"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">
+                        <span>Sunfire</span>
+                        <span id="hud-flame-pct" class="text-amber-300 font-bold">100%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div id="meter-flame" class="meter-fill-flame" style="width: 100%;"></div>
+                    </div>
+                </div>
+                <div class="h-7 w-px bg-slate-700/80"></div>
+                <div class="flex items-center gap-1.5">
+                    <button id="btn-open-sales-hud" type="button" class="arcade-btn px-2.5 py-1.5 text-xs" title="Sales, Merch & Postcards">🏷️ Cards</button>
+                    <button id="btn-pause" type="button" class="arcade-btn px-2.5 py-1.5 text-xs" title="Pause / Resume (P)">❚❚</button>
+                    <button id="btn-mute" type="button" class="arcade-btn px-2.5 py-1.5 text-xs" title="Mute / Unmute (M)">🔊</button>
+                    <button id="btn-exit-race" type="button" class="arcade-btn px-2.5 py-1.5 text-xs text-rose-300 border-rose-500/40 bg-rose-950/60" title="Exit Race to Intro">✕ Exit</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row items-stretch lg:items-end justify-between gap-2">
+            <div class="hud-panel hud-interactive p-2.5 flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-1 pr-2 border-r border-slate-700/80">
+                    <button id="btn-ride-shoes" type="button" class="arcade-btn active px-2.5 py-1.5 text-xs" title="Flying Shoes (1)">👟 Fly Shoes</button>
+                    <button id="btn-ride-board" type="button" class="arcade-btn px-2.5 py-1.5 text-xs" title="Dagger Hoverboard (2)">🗡️ Dagger Board</button>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button type="button" class="arcade-btn active px-2.5 py-1.5 text-xs" data-gc="modern">Modern</button>
+                    <button type="button" class="arcade-btn px-2.5 py-1.5 text-xs" data-gc="blueprint">Blueprint</button>
+                    <button type="button" class="arcade-btn px-2.5 py-1.5 text-xs" data-gc="transit">Transit</button>
+                </div>
+            </div>
+
+            <div class="hud-panel hud-interactive p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 pr-2 border-r border-slate-700/80">
+                    <div id="radio-eq" class="radio-eq mr-0.5">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <button id="btn-radio-0" type="button" class="arcade-btn active px-2 py-1 text-[11px]" data-radio="0">3025 Synth</button>
+                    <button id="btn-radio-1" type="button" class="arcade-btn px-2 py-1 text-[11px]" data-radio="1">Moses Brass</button>
+                    <button id="btn-radio-2" type="button" class="arcade-btn px-2 py-1 text-[11px]" data-radio="2">Ghost Pulse</button>
+                    <button id="btn-radio-toggle" type="button" class="arcade-btn px-2 py-1 text-[11px] text-cyan-300">♪ ON</button>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button id="pad-left" type="button" class="arcade-btn px-3 py-1.5 text-xs">◀</button>
+                    <button id="pad-right" type="button" class="arcade-btn px-3 py-1.5 text-xs">▶</button>
+                    <button id="pad-360" type="button" class="arcade-btn px-2.5 py-1.5 text-xs text-amber-300">↻ 360°</button>
+                    <button id="pad-boost" type="button" class="arcade-btn btn-cyan px-3 py-1.5 text-xs">⚡ Boost</button>
+                    <button id="pad-flame" type="button" class="arcade-btn btn-orange px-3 py-1.5 text-xs">🔥 Flame</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SALES, MERCH & POSTCARDS HUB MODAL -->
+    <div id="sales-overlay" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="hud-panel max-w-2xl w-full p-5 sm:p-6 my-auto">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-700/80">
+                <div>
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-cyan-300">
+                        Overoddz • Sunrise Corridor Edition
+                    </div>
+                    <h2 class="font-editorial text-2xl sm:text-3xl text-white mt-0.5">
+                        Sales, Merch &amp; E-Postcards
+                    </h2>
+                </div>
+                <button id="btn-close-sales" type="button" class="arcade-btn px-3 py-1.5 text-xs">
+                    ✕ Close
+                </button>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-3 flex flex-col justify-between">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase text-orange-400">Issue 01 // Apparel</div>
+                        <div class="text-sm font-extrabold text-white mt-0.5">Game Changer Hoodie</div>
+                        <p class="text-[11px] text-slate-300 mt-1">Heavyweight fleece with vermilion &amp; amber chest mark.</p>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-cyan-300">$78</span>
+                        <button type="button" data-copy-item="Game Changer Hoodie ($78) — Sunrise Corridor Issue 01" class="sales-copy-btn arcade-btn btn-orange px-2.5 py-1 text-[11px]">
+                            Copy Code
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-3 flex flex-col justify-between">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase text-cyan-300">Issue 02 // Ride Gear</div>
+                        <div class="text-sm font-extrabold text-white mt-0.5">Dagger Board Deck</div>
+                        <p class="text-[11px] text-slate-300 mt-1">Collector deck inspired by 3025 &amp; NY-27 causeway runs.</p>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-amber-300">$64</span>
+                        <button type="button" data-copy-item="Dagger Board Deck ($64) — Sunrise Corridor Issue 02" class="sales-copy-btn arcade-btn btn-cyan px-2.5 py-1 text-[11px]">
+                            Copy Code
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/80 border border-slate-700/70 p-3 flex flex-col justify-between">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase text-amber-300">Issue 03 // Print</div>
+                        <div class="text-sm font-extrabold text-white mt-0.5">NY-27 Postcard Pack</div>
+                        <p class="text-[11px] text-slate-300 mt-1">Set of 4 postcards spanning 1888–1981 Moses, 2026, and 3025.</p>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-amber-300">$18</span>
+                        <button type="button" data-copy-item="NY-27 Postcard Pack ($18) — 1888–1981 / 2026 / 3025 Edition" class="sales-copy-btn arcade-btn btn-orange px-2.5 py-1 text-[11px]">
+                            Copy Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 postcard-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                        Instant E-Postcard Dispatch
+                    </div>
+                    <div class="text-xs text-slate-300 mt-0.5">
+                        Claim a digital Sunrise E-Postcard &amp; mission tag anytime or at the end of your 3:00 run.
+                    </div>
+                    <div id="vault-postcard-status" class="hidden mt-1 text-xs font-bold text-cyan-300"></div>
+                </div>
+                <button id="btn-vault-claim-card" type="button" class="arcade-btn btn-cyan px-4 py-2 text-xs font-bold uppercase tracking-wide shrink-0">
+                    Claim &amp; Copy E-Postcard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINISH / WINNING PRIZE / E-POSTCARD OVERLAY -->
+    <div id="finish-overlay" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="hud-panel max-w-2xl w-full p-5 sm:p-6 my-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700/80">
+                <div>
+                    <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                        3:00 Run Complete • Prize Unlocked
+                    </div>
+                    <h2 class="font-editorial text-2xl sm:text-3xl text-white mt-0.5">
+                        Sunrise Causeway Cleared
+                    </h2>
+                </div>
+                <div class="text-right">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">Rank</div>
+                    <div id="finish-rank" class="text-xs sm:text-sm font-extrabold text-cyan-300">GAME CHANGER VANGUARD</div>
+                    <div class="text-xs font-extrabold text-amber-300 mt-0.5">Score: <span id="finish-score">000000</span></div>
+                </div>
+            </div>
+
+            <div class="mt-3 rounded-xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-cyan-500/20 border border-amber-400/50 p-3">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">🏆 Winning Prize</div>
+                <div id="prize-name" class="text-xs sm:text-sm font-bold text-white mt-0.5">
+                    Golden Dagger Crest &amp; Major Barkley Full Track Key
+                </div>
+            </div>
+
+            <div class="mt-4 postcard-card rounded-2xl p-4 sm:p-5">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-widest text-cyan-300">
+                            Official Game Changer E-Postcard
+                        </div>
+                        <div class="font-editorial text-xl text-white mt-0.5">
+                            Sunrise Highway (NY-27) • 3025 ↔ 1888–1981
+                        </div>
+                    </div>
+                    <div class="postmark-stamp rounded-lg px-2.5 py-1 text-center shrink-0">
+                        <div class="text-[10px] font-extrabold leading-none">NY-27</div>
+                        <div class="text-[9px] font-bold mt-0.5">3:00 WIN</div>
+                    </div>
+                </div>
+
+                <p class="mt-3 font-editorial italic text-base sm:text-lg text-slate-200 leading-snug">
+                    "From 1888–1981 Long Island parkway history to the 3025 Sunrise horizon, you kept the Game Changer signal rolling."
+                </p>
+
+                <div class="mt-3 rounded-xl bg-slate-950/75 border border-cyan-400/35 p-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">★ Special Mission</span>
+                        <span id="mission-code" class="text-[11px] font-extrabold text-cyan-300">GC-3025-SUNRISE</span>
+                    </div>
+                    <div id="mission-title" class="text-xs font-bold text-white mt-1">Operation: Jones-to-Montauk Quantum Relay</div>
+                    <div id="postcard-claim-status" class="hidden mt-1.5 text-xs font-bold text-cyan-300"></div>
+                </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-end gap-2.5">
+                <button id="btn-exit-finish" type="button" class="arcade-btn px-4 py-2 text-xs font-bold uppercase tracking-wide">
+                    ✕ Exit to Intro
+                </button>
+                <button id="btn-claim-postcard" type="button" class="arcade-btn btn-cyan px-4 py-2 text-xs font-bold uppercase tracking-wide">
+                    Claim &amp; Copy Postcard
+                </button>
+                <button id="btn-restart" type="button" class="arcade-btn btn-orange px-5 py-2 text-xs font-bold uppercase tracking-wide">
+                    Race Again (3:00) ↻
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const RACE_DURATION_SEC = 180;
+
+            const STATE = {
+                score: 0,
+                bestScore: Number(localStorage.getItem('gos_best_score') || 0),
+                era: '3025',
+                levelId: 'sunrise-causeway',
+                levelName: '1. Sunrise Causeway (3025)',
+                baseSpeed: 340,
+                spawnInterval: 0.9,
+                twinOrbsAddon: true,
+                cameraPullAddon: true,
+                customAudioUrl: null,
+                ride: 'shoes',
+                gcLayer: 'modern',
+                radioIndex: 0,
+                musicOn: true,
+                muted: false,
+                paused: false,
+                started: false,
+                finished: false,
+                raceTimeLeft: RACE_DURATION_SEC,
+                boost: 100,
+                flame: 100,
+                boosting: false,
+                lane: 1, // 0 = left, 1 = center, 2 = right
+                visualLane: 1,
+                speed: 340
+            };
+
+            const ERA_MAP = {
+                '3025': { skyTop: '#070b1c', skyBot: '#1e1b4b', sun: '#fb923c', road: '#11182c', stripe: '#22d3ee', accent: '#22d3ee', msg: 'Warped to 3025 Future' },
+                '1888-1981': { skyTop: '#1e1612', skyBot: '#451a03', sun: '#f59e0b', road: '#272422', stripe: '#fbbf24', accent: '#fbbf24', msg: 'Warped to 1888–1981 Moses Era' },
+                '2026': { skyTop: '#0a1329', skyBot: '#1e293b', sun: '#f97316', road: '#1b2436', stripe: '#f59e0b', accent: '#38bdf8', msg: 'Warped to 2026 NY-27' }
+            };
+
+            const RADIO_BANDS = [
+                { name: '3025 Synth', bpm: 124, notes: [55, 65.41, 73.42, 82.41, 55, 65.41, 98, 82.41], wave: 'sawtooth' },
+                { name: 'Moses Brass', bpm: 112, notes: [73.42, 98, 110, 98, 73.42, 87.31, 98, 110], wave: 'triangle' },
+                { name: 'Ghost Pulse', bpm: 132, notes: [61.74, 73.42, 82.41, 92.5, 82.41, 73.42, 61.74, 55], wave: 'square' }
+            ];
+
+            let toastTimer = null;
+            function showToast(text) {
+                const el = document.getElementById('toast');
+                if (!el) return;
+                el.textContent = text;
+                el.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+            }
+
+            function copyTextFallback(text) {
+                let copied = false;
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    copied = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                } catch (e) {
+                    copied = false;
+                }
+                if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                }
+            }
+
+            const AudioFX = {
+                ctx: null,
+                timer: null,
+                step: 0,
+                customPlayer: null,
+                playCustomFile(url) {
+                    try {
+                        if (!this.customPlayer) {
+                            this.customPlayer = new Audio();
+                            this.customPlayer.loop = true;
+                        }
+                        this.customPlayer.src = url;
+                        this.customPlayer.muted = STATE.muted;
+                        this.customPlayer.play().catch(() => {});
+                        STATE.musicOn = false;
+                        const btnRadio = document.getElementById('btn-radio-toggle');
+                        if (btnRadio) btnRadio.textContent = '♪ CUSTOM';
+                        showToast('Custom Audio Track Loaded!');
+                    } catch (e) {}
+                },
+                ensure() {
+                    try {
+                        if (!this.ctx) {
+                            const Ctx = window.AudioContext || window.webkitAudioContext;
+                            this.ctx = new Ctx();
+                        }
+                        if (this.ctx.state === 'suspended') this.ctx.resume();
+                        this.restartLoop();
+                    } catch (e) {}
+                },
+                restartLoop() {
+                    if (this.timer) {
+                        clearInterval(this.timer);
+                        this.timer = null;
+                    }
+                    const band = RADIO_BANDS[STATE.radioIndex] || RADIO_BANDS[0];
+                    const intervalMs = (60 / band.bpm / 2) * 1000;
+                    this.timer = setInterval(() => {
+                        if (!STATE.musicOn || STATE.muted || STATE.paused || STATE.finished || !STATE.started) return;
+                        if (!this.ctx || this.ctx.state !== 'running') return;
+                        const now = this.ctx.currentTime;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = band.wave;
+                        osc.frequency.setValueAtTime(band.notes[this.step % band.notes.length], now);
+                        gain.gain.setValueAtTime(0.08, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.17);
+                        this.step++;
+                    }, intervalMs);
+                },
+                beep(freq = 540, dur = 0.11, type = 'triangle') {
+                    if (STATE.muted) return;
+                    this.ensure();
+                    if (!this.ctx || this.ctx.state !== 'running') return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.35, now + dur * 0.8);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + dur + 0.02);
+                }
+            };
+
+            // Crisp 2D Editorial Corridor Canvas
+            const container = document.getElementById('canvas-container');
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            container.appendChild(canvas);
+
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(window.innerWidth * dpr);
+                canvas.height = Math.floor(window.innerHeight * dpr);
+                canvas.style.width = `${window.innerWidth}px`;
+                canvas.style.height = `${window.innerHeight}px`;
+                if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resizeCanvas();
+
+            const obstacles = [];
+            const orbs = [];
+            let roadScroll = 0;
+            let spinProgress = 0; // 0 to 1 during 360 spin
+            let spinDir = 1;
+            let flameFlash = 0;
+
+            function spawnObstacle() {
+                const lane = Math.floor(Math.random() * 3);
+                obstacles.push({ lane, y: -40, hit: false });
+            }
+
+            function spawnOrb() {
+                const lane = Math.floor(Math.random() * 3);
+                orbs.push({ lane, y: -30, pulse: Math.random() * Math.PI * 2 });
+            }
+
+            function trigger360(dir = 1) {
+                if (!STATE.started || STATE.finished || STATE.paused || spinProgress > 0.1) return;
+                spinDir = dir >= 0 ? 1 : -1;
+                spinProgress = 0.01;
+                STATE.score += 150;
+                AudioFX.beep(680, 0.13, 'triangle');
+                showToast('↻ 360° Spin! +150');
+            }
+
+            function setEra(era) {
+                if (!ERA_MAP[era]) return;
+                STATE.era = era;
+                document.querySelectorAll('#era-switcher .era-pill').forEach((b) => {
+                    b.classList.toggle('active', b.dataset.era === era);
+                });
+                AudioFX.beep(520, 0.12, 'sawtooth');
+                showToast(ERA_MAP[era].msg);
+            }
+
+            function setGcLayer(layer) {
+                STATE.gcLayer = layer;
+                document.querySelectorAll('[data-gc]').forEach((b) => {
+                    b.classList.toggle('active', b.dataset.gc === layer);
+                });
+                showToast(`Layer: ${layer.toUpperCase()}`);
+            }
+
+            function formatMMSS(sec) {
+                const s = Math.max(0, Math.ceil(sec));
+                return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+            }
+
+            function finishRun() {
+                if (STATE.finished) return;
+                STATE.finished = true;
+                STATE.boosting = false;
+                if (STATE.score > STATE.bestScore) {
+                    STATE.bestScore = STATE.score;
+                    localStorage.setItem('gos_best_score', String(STATE.bestScore));
+                }
+                const finishScore = document.getElementById('finish-score');
+                const finishRank = document.getElementById('finish-rank');
+                const prizeName = document.getElementById('prize-name');
+                const missionCode = document.getElementById('mission-code');
+                const missionTitle = document.getElementById('mission-title');
+
+                if (finishScore) finishScore.textContent = String(STATE.score).padStart(6, '0');
+                if (STATE.score >= 4500) {
+                    if (finishRank) finishRank.textContent = 'SUNRISE SOVEREIGN // 3025';
+                    if (prizeName) prizeName.textContent = 'Golden Dagger Crest + VIP Overoddz Archive Pass';
+                    if (missionCode) missionCode.textContent = 'GC-3025-SOVEREIGN';
+                    if (missionTitle) missionTitle.textContent = 'Operation: Robert Moses Parkway Chronos Lock';
+                } else if (STATE.score >= 1800) {
+                    if (finishRank) finishRank.textContent = 'GAME CHANGER VANGUARD';
+                    if (prizeName) prizeName.textContent = 'Golden Dagger Crest & Major Barkley Full Track Key';
+                    if (missionCode) missionCode.textContent = 'GC-3025-VANGUARD';
+                    if (missionTitle) missionTitle.textContent = 'Operation: Jones-to-Montauk Quantum Relay';
+                } else {
+                    if (finishRank) finishRank.textContent = 'CAUSEWAY RUNNER';
+                    if (prizeName) prizeName.textContent = 'Ghost of Sunrise Commuter Badge & Postcard Stamp';
+                    if (missionCode) missionCode.textContent = 'GC-1981-RUNNER';
+                    if (missionTitle) missionTitle.textContent = 'Operation: South Shore Dawn Patrol Scout';
+                }
+
+                const overlay = document.getElementById('finish-overlay');
+                if (overlay) {
+                    overlay.classList.remove('hidden');
+                    overlay.classList.add('flex');
+                }
+            }
+
+            function restartRun() {
+                STATE.score = 0;
+                STATE.raceTimeLeft = RACE_DURATION_SEC;
+                STATE.boost = 100;
+                STATE.flame = 100;
+                STATE.boosting = false;
+                STATE.lane = 1;
+                STATE.visualLane = 1;
+                STATE.finished = false;
+                STATE.paused = false;
+                STATE.started = true;
+                obstacles.length = 0;
+                orbs.length = 0;
+                const overlay = document.getElementById('finish-overlay');
+                if (overlay) {
+                    overlay.classList.add('hidden');
+                    overlay.classList.remove('flex');
+                }
+                showToast('3:00 Run Restarted!');
+            }
+
+            function exitToIntro() {
+                STATE.started = false;
+                STATE.finished = false;
+                STATE.paused = false;
+                STATE.boosting = false;
+                STATE.raceTimeLeft = RACE_DURATION_SEC;
+                STATE.lane = 1;
+                STATE.visualLane = 1;
+                obstacles.length = 0;
+                orbs.length = 0;
+
+                const finishOverlay = document.getElementById('finish-overlay');
+                if (finishOverlay) {
+                    finishOverlay.classList.add('hidden');
+                    finishOverlay.classList.remove('flex');
+                }
+
+                const introOverlay = document.getElementById('intro-overlay');
+                if (introOverlay) {
+                    introOverlay.classList.remove('hidden');
+                    introOverlay.classList.add('flex');
+                }
+
+                const btnPause = document.getElementById('btn-pause');
+                if (btnPause) btnPause.textContent = '❚❚';
+
+                showToast('Exited Race — Back at Portal Intro');
+            }
+
+            function openSalesVault() {
+                const salesOverlay = document.getElementById('sales-overlay');
+                if (salesOverlay) {
+                    salesOverlay.classList.remove('hidden');
+                    salesOverlay.classList.add('flex');
+                }
+            }
+
+            function closeSalesVault() {
+                const salesOverlay = document.getElementById('sales-overlay');
+                if (salesOverlay) {
+                    salesOverlay.classList.add('hidden');
+                    salesOverlay.classList.remove('flex');
+                }
+            }
+
+            const btnStart = document.getElementById('btn-start-intro');
+            if (btnStart) {
+                btnStart.addEventListener('click', () => {
+                    AudioFX.beep(640, 0.16, 'triangle');
+                    STATE.started = true;
+                    STATE.finished = false;
+                    STATE.raceTimeLeft = RACE_DURATION_SEC;
+                    STATE.speed = STATE.baseSpeed;
+                    const intro = document.getElementById('intro-overlay');
+                    if (intro) intro.classList.add('hidden');
+                    const warp = document.getElementById('portal-warp-flash');
+                    if (warp) {
+                        warp.classList.remove('hidden');
+                        warp.classList.add('flex', 'warp-overlay-active');
+                        setTimeout(() => {
+                            warp.classList.add('hidden');
+                            warp.classList.remove('flex', 'warp-overlay-active');
+                        }, 560);
+                    }
+                    showToast(`${STATE.levelName} — 3:00 Live!`);
+                });
+            }
+
+            document.querySelectorAll('#portal-level-list [data-level]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#portal-level-list [data-level]').forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    STATE.levelId = btn.dataset.level;
+                    STATE.levelName = btn.textContent.trim();
+                    STATE.baseSpeed = Number(btn.dataset.speed || 44) * 7.5;
+                    STATE.spawnInterval = Number(btn.dataset.spawn || 0.85);
+                    STATE.speed = STATE.baseSpeed;
+                    if (btn.dataset.era) setEra(btn.dataset.era);
+                    showToast(`Selected: ${STATE.levelName}`);
+                });
+            });
+
+            const addonTwinOrbs = document.getElementById('addon-twin-orbs');
+            if (addonTwinOrbs) {
+                addonTwinOrbs.addEventListener('change', (e) => {
+                    STATE.twinOrbsAddon = Boolean(e.target.checked);
+                    showToast(STATE.twinOrbsAddon ? 'Twin Orb Spawns ON' : 'Twin Orb Spawns OFF');
+                });
+            }
+
+            const addonCamPull = document.getElementById('addon-camera-shake');
+            if (addonCamPull) {
+                addonCamPull.addEventListener('change', (e) => {
+                    STATE.cameraPullAddon = Boolean(e.target.checked);
+                    showToast(STATE.cameraPullAddon ? 'Boost Camera Pull ON' : 'Boost Camera Pull OFF');
+                });
+            }
+
+            const addonAudioFile = document.getElementById('addon-audio-file');
+            if (addonAudioFile) {
+                addonAudioFile.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    if (STATE.customAudioUrl) URL.revokeObjectURL(STATE.customAudioUrl);
+                    STATE.customAudioUrl = URL.createObjectURL(file);
+                    AudioFX.playCustomFile(STATE.customAudioUrl);
+                });
+            }
+
+            const btnOpenSalesIntro = document.getElementById('btn-open-sales-intro');
+            const btnOpenSalesHud = document.getElementById('btn-open-sales-hud');
+            const btnCloseSales = document.getElementById('btn-close-sales');
+            if (btnOpenSalesIntro) btnOpenSalesIntro.addEventListener('click', openSalesVault);
+            if (btnOpenSalesHud) btnOpenSalesHud.addEventListener('click', openSalesVault);
+            if (btnCloseSales) btnCloseSales.addEventListener('click', closeSalesVault);
+
+            document.querySelectorAll('.sales-copy-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const item = btn.dataset.copyItem || 'Game Changer Merch Item';
+                    copyTextFallback(item);
+                    showToast('Copied Merch Tag!');
+                });
+            });
+
+            const btnVaultClaim = document.getElementById('btn-vault-claim-card');
+            if (btnVaultClaim) {
+                btnVaultClaim.addEventListener('click', () => {
+                    copyTextFallback('The Ghost of Sunrise: Game Changer E-Postcard | NY-27 • 3025 ↔ 1888–1981');
+                    btnVaultClaim.textContent = '✓ E-Postcard Claimed';
+                    const statusEl = document.getElementById('vault-postcard-status');
+                    if (statusEl) {
+                        statusEl.classList.remove('hidden');
+                        statusEl.textContent = '✓ E-Postcard Claimed & Copied to Clipboard!';
+                    }
+                    showToast('E-Postcard Claimed!');
+                });
+            }
+
+            document.querySelectorAll('#era-switcher .era-pill').forEach((btn) => {
+                btn.addEventListener('click', () => setEra(btn.dataset.era));
+            });
+
+            document.querySelectorAll('[data-gc]').forEach((btn) => {
+                btn.addEventListener('click', () => setGcLayer(btn.dataset.gc));
+            });
+
+            [0, 1, 2].forEach((idx) => {
+                const btn = document.getElementById(`btn-radio-${idx}`);
+                if (btn) {
+                    btn.addEventListener('click', () => {
+                        STATE.radioIndex = idx;
+                        [0, 1, 2].forEach((i) => {
+                            const b = document.getElementById(`btn-radio-${i}`);
+                            if (b) b.classList.toggle('active', i === idx);
+                        });
+                        AudioFX.ensure();
+                        AudioFX.beep(520 + idx * 80, 0.1, 'triangle');
+                        showToast(`Radio: ${RADIO_BANDS[idx].name}`);
+                    });
+                }
+            });
+
+            const btnShoes = document.getElementById('btn-ride-shoes');
+            const btnBoard = document.getElementById('btn-ride-board');
+            const btnRadio = document.getElementById('btn-radio-toggle');
+            const radioEq = document.getElementById('radio-eq');
+            if (btnShoes) {
+                btnShoes.addEventListener('click', () => {
+                    STATE.ride = 'shoes';
+                    btnShoes.classList.add('active');
+                    if (btnBoard) btnBoard.classList.remove('active');
+                    AudioFX.beep(480, 0.1, 'triangle');
+                });
+            }
+            if (btnBoard) {
+                btnBoard.addEventListener('click', () => {
+                    STATE.ride = 'board';
+                    btnBoard.classList.add('active');
+                    if (btnShoes) btnShoes.classList.remove('active');
+                    AudioFX.beep(620, 0.1, 'triangle');
+                });
+            }
+            if (btnRadio) {
+                btnRadio.addEventListener('click', () => {
+                    AudioFX.ensure();
+                    STATE.musicOn = !STATE.musicOn;
+                    btnRadio.textContent = STATE.musicOn ? '♪ ON' : '♪ OFF';
+                    if (radioEq) radioEq.classList.toggle('paused', !STATE.musicOn);
+                    showToast(STATE.musicOn ? 'Synth Audio ON' : 'Synth Audio OFF');
+                });
+            }
+
+            const padLeft = document.getElementById('pad-left');
+            const padRight = document.getElementById('pad-right');
+            const pad360 = document.getElementById('pad-360');
+            const padBoost = document.getElementById('pad-boost');
+            const padFlame = document.getElementById('pad-flame');
+            if (padLeft) padLeft.addEventListener('click', () => { STATE.lane = Math.max(0, STATE.lane - 1); });
+            if (padRight) padRight.addEventListener('click', () => { STATE.lane = Math.min(2, STATE.lane + 1); });
+            if (pad360) pad360.addEventListener('click', () => trigger360(1));
+            if (padBoost) {
+                padBoost.addEventListener('pointerdown', () => { STATE.boosting = true; });
+                padBoost.addEventListener('pointerup', () => { STATE.boosting = false; });
+                padBoost.addEventListener('pointerleave', () => { STATE.boosting = false; });
+            }
+            if (padFlame) {
+                padFlame.addEventListener('click', () => {
+                    if (STATE.flame < 20) return;
+                    STATE.flame -= 25;
+                    flameFlash = 0.35;
+                    AudioFX.beep(240, 0.2, 'sawtooth');
+                    for (let i = obstacles.length - 1; i >= 0; i--) {
+                        if (obstacles[i].y > 80) {
+                            obstacles.splice(i, 1);
+                            STATE.score += 200;
+                        }
+                    }
+                    showToast('🔥 Sunfire Burst!');
+                });
+            }
+
+            const btnPause = document.getElementById('btn-pause');
+            const btnMute = document.getElementById('btn-mute');
+            if (btnPause) {
+                btnPause.addEventListener('click', () => {
+                    STATE.paused = !STATE.paused;
+                    btnPause.textContent = STATE.paused ? '▶' : '❚❚';
+                });
+            }
+            if (btnMute) {
+                btnMute.addEventListener('click', () => {
+                    STATE.muted = !STATE.muted;
+                    btnMute.textContent = STATE.muted ? '🔇' : '🔊';
+                });
+            }
+
+            const btnClaim = document.getElementById('btn-claim-postcard');
+            if (btnClaim) {
+                btnClaim.addEventListener('click', () => {
+                    const msg = `The Ghost of Sunrise: Game Changer Postcard | Score: ${STATE.score} | Mission: GC-3025-SUNRISE`;
+                    copyTextFallback(msg);
+                    btnClaim.textContent = '✓ Postcard Claimed';
+                    const statusEl = document.getElementById('postcard-claim-status');
+                    if (statusEl) {
+                        statusEl.classList.remove('hidden');
+                        statusEl.textContent = '✓ Postcard Claimed & Copied to Clipboard!';
+                    }
+                    showToast('Postcard Claimed!');
+                });
+            }
+
+            const btnRestart = document.getElementById('btn-restart');
+            if (btnRestart) btnRestart.addEventListener('click', restartRun);
+
+            const btnExitRace = document.getElementById('btn-exit-race');
+            if (btnExitRace) btnExitRace.addEventListener('click', exitToIntro);
+
+            const btnExitFinish = document.getElementById('btn-exit-finish');
+            if (btnExitFinish) btnExitFinish.addEventListener('click', exitToIntro);
+
+            window.addEventListener('keydown', (e) => {
+                if (e.code === 'ArrowLeft' || e.code === 'KeyA') STATE.lane = Math.max(0, STATE.lane - 1);
+                else if (e.code === 'ArrowRight' || e.code === 'KeyD') STATE.lane = Math.min(2, STATE.lane + 1);
+                else if (e.code === 'KeyQ') trigger360(-1);
+                else if (e.code === 'KeyE') trigger360(1);
+                else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyW') STATE.boosting = true;
+                else if (e.code === 'KeyZ') {
+                    const eras = ['3025', '1888-1981', '2026'];
+                    setEra(eras[(eras.indexOf(STATE.era) + eras.length - 1) % eras.length]);
+                } else if (e.code === 'KeyX') {
+                    const eras = ['3025', '1888-1981', '2026'];
+                    setEra(eras[(eras.indexOf(STATE.era) + 1) % eras.length]);
+                }
+            });
+
+            window.addEventListener('keyup', (e) => {
+                if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyW') STATE.boosting = false;
+            });
+
+            window.addEventListener('resize', resizeCanvas);
+
+            function drawGhostMascot2D(x, y, now) {
+                if (!ctx) return;
+                ctx.save();
+                const bob = Math.sin(now * 0.006) * 5;
+                ctx.translate(x, y + bob);
+
+                if (STATE.cameraPullAddon && STATE.boosting && STATE.boost > 2) {
+                    ctx.scale(1.06, 1.06);
+                }
+
+                // Spin squash/stretch
+                if (spinProgress > 0) {
+                    const scaleX = Math.max(0.2, Math.abs(Math.cos(spinProgress * Math.PI * 2)));
+                    ctx.scale(scaleX * spinDir, 1);
+                }
+
+                // Ride under mascot
+                if (STATE.ride === 'board') {
+                    ctx.fillStyle = '#b45309';
+                    ctx.strokeStyle = '#18181b';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.roundRect(-38, 34, 76, 12, 6);
+                    ctx.fill();
+                    ctx.stroke();
+                } else {
+                    ctx.fillStyle = '#c2410c';
+                    ctx.strokeStyle = '#18181b';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.ellipse(-15, 36, 11, 6, 0, 0, Math.PI * 2);
+                    ctx.ellipse(15, 36, 11, 6, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                // Flame tail
+                const flameH = 18 + Math.sin(now * 0.02) * 5;
+                ctx.fillStyle = '#c2410c';
+                ctx.beginPath();
+                ctx.moveTo(-22, 24);
+                ctx.lineTo(0, 24 + flameH);
+                ctx.lineTo(22, 24);
+                ctx.closePath();
+                ctx.fill();
+
+                // Ghost body
+                ctx.fillStyle = '#fffdf9';
+                ctx.strokeStyle = '#18181b';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.arc(0, -8, 26, Math.PI, 0);
+                ctx.lineTo(30, 26);
+                ctx.lineTo(15, 18);
+                ctx.lineTo(0, 28);
+                ctx.lineTo(-15, 18);
+                ctx.lineTo(-30, 26);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Raised arms
+                ctx.beginPath();
+                ctx.roundRect(-42, -24, 12, 26, 6);
+                ctx.roundRect(30, -24, 12, 26, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                // Cap & GC badge
+                ctx.fillStyle = '#57534e';
+                ctx.beginPath();
+                ctx.arc(0, -16, 26, Math.PI, 0);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#c2410c';
+                ctx.fillRect(-8, -32, 16, 12);
+                ctx.fillStyle = '#fffdf9';
+                ctx.font = '800 8px Plus Jakarta Sans, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('GC', 0, -23);
+
+                // Face
+                ctx.fillStyle = '#18181b';
+                ctx.beginPath();
+                ctx.arc(-9, -4, 3.8, 0, Math.PI * 2);
+                ctx.arc(9, -4, 3.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#18181b';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(0, 4, 8, 0.15 * Math.PI, 0.85 * Math.PI);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            let lastTime = performance.now();
+            let spawnTimer = 0;
+            let orbTimer = 0;
+
+            function animate(now) {
+                requestAnimationFrame(animate);
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+
+                if (!STATE.paused) {
+                    if (STATE.started && !STATE.finished) {
+                        STATE.raceTimeLeft = Math.max(0, STATE.raceTimeLeft - dt);
+                        if (STATE.raceTimeLeft <= 0) finishRun();
+                    }
+
+                    if (STATE.boosting && STATE.boost > 2 && !STATE.finished) {
+                        STATE.boost = Math.max(0, STATE.boost - 28 * dt);
+                        STATE.speed = STATE.baseSpeed + 180;
+                    } else {
+                        STATE.boost = Math.min(100, STATE.boost + 14 * dt);
+                        STATE.speed = STATE.baseSpeed;
+                    }
+                    STATE.flame = Math.min(100, STATE.flame + 10 * dt);
+
+                    if (spinProgress > 0) {
+                        spinProgress += dt * 2.4;
+                        if (spinProgress >= 1) spinProgress = 0;
+                    }
+                    if (flameFlash > 0) flameFlash = Math.max(0, flameFlash - dt);
+
+                    STATE.visualLane += (STATE.lane - STATE.visualLane) * Math.min(1, dt * 14);
+                    roadScroll = (roadScroll + STATE.speed * dt) % 90;
+
+                    if (STATE.started && !STATE.finished) {
+                        spawnTimer -= dt;
+                        if (spawnTimer <= 0) {
+                            spawnObstacle();
+                            spawnTimer = STATE.spawnInterval;
+                        }
+                        orbTimer -= dt;
+                        if (orbTimer <= 0) {
+                            spawnOrb();
+                            if (STATE.twinOrbsAddon) spawnOrb();
+                            orbTimer = 0.85;
+                        }
+                        STATE.score += Math.round(STATE.speed * dt * 0.45);
+                    }
+                }
+
+                // Draw clean 2D editorial corridor
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                const era = ERA_MAP[STATE.era] || ERA_MAP['3025'];
+
+                if (ctx) {
+                    const grad = ctx.createLinearGradient(0, 0, 0, h);
+                    grad.addColorStop(0, era.skyTop);
+                    grad.addColorStop(1, era.skyBot);
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+
+                    // Editorial horizon sun
+                    ctx.fillStyle = era.sun;
+                    ctx.globalAlpha = 0.22;
+                    ctx.beginPath();
+                    ctx.arc(w * 0.5, h * 0.26, Math.min(w, h) * 0.16, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+
+                    // Corridor road
+                    const roadW = Math.min(w * 0.72, 420);
+                    const roadX = (w - roadW) * 0.5;
+                    ctx.fillStyle = era.road;
+                    ctx.fillRect(roadX, 0, roadW, h);
+
+                    // Blueprint grid overlay if active
+                    if (STATE.gcLayer === 'blueprint') {
+                        ctx.strokeStyle = 'rgba(45, 212, 191, 0.28)';
+                        ctx.lineWidth = 1;
+                        for (let gx = roadX; gx <= roadX + roadW; gx += 32) {
+                            ctx.beginPath();
+                            ctx.moveTo(gx, 0);
+                            ctx.lineTo(gx, h);
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Road edge lines & dashed lane dividers
+                    ctx.strokeStyle = era.stripe;
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(roadX + 6, -10, roadW - 12, h + 20);
+
+                    const laneW = roadW / 3;
+                    ctx.setLineDash([28, 34]);
+                    ctx.lineDashOffset = -roadScroll;
+                    ctx.lineWidth = 2.5;
+                    [1, 2].forEach((divider) => {
+                        const dx = roadX + laneW * divider;
+                        ctx.beginPath();
+                        ctx.moveTo(dx, 0);
+                        ctx.lineTo(dx, h);
+                        ctx.stroke();
+                    });
+                    ctx.setLineDash([]);
+
+                    const playerX = roadX + laneW * (STATE.visualLane + 0.5);
+                    const playerY = h - 120;
+
+                    // Update & draw orbs
+                    for (let i = orbs.length - 1; i >= 0; i--) {
+                        const o = orbs[i];
+                        if (!STATE.paused) o.y += STATE.speed * dt;
+                        const ox = roadX + laneW * (o.lane + 0.5);
+                        ctx.fillStyle = '#0f766e';
+                        ctx.strokeStyle = '#fffdf9';
+                        ctx.lineWidth = 2.5;
+                        ctx.beginPath();
+                        ctx.arc(ox, o.y, 12, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        if (!STATE.finished && Math.abs(o.y - playerY) < 38 && Math.abs(ox - playerX) < laneW * 0.42) {
+                            STATE.score += 120;
+                            STATE.flame = Math.min(100, STATE.flame + 10);
+                            AudioFX.beep(780, 0.11, 'sine');
+                            orbs.splice(i, 1);
+                            continue;
+                        }
+                        if (o.y > h + 40) orbs.splice(i, 1);
+                    }
+
+                    // Update & draw obstacles
+                    for (let i = obstacles.length - 1; i >= 0; i--) {
+                        const ob = obstacles[i];
+                        if (!STATE.paused) ob.y += STATE.speed * dt;
+                        const obx = roadX + laneW * (ob.lane + 0.5);
+                        ctx.fillStyle = '#c2410c';
+                        ctx.strokeStyle = '#18181b';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.roundRect(obx - 22, ob.y - 22, 44, 44, 8);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        if (!STATE.finished && Math.abs(ob.y - playerY) < 38 && Math.abs(obx - playerX) < laneW * 0.42) {
+                            STATE.score = Math.max(0, STATE.score - 150);
+                            AudioFX.beep(190, 0.12, 'sawtooth');
+                            obstacles.splice(i, 1);
+                            continue;
+                        }
+                        if (ob.y > h + 40) obstacles.splice(i, 1);
+                    }
+
+                    if (flameFlash > 0) {
+                        ctx.fillStyle = `rgba(194, 65, 12, ${flameFlash * 0.45})`;
+                        ctx.fillRect(roadX, 0, roadW, h);
+                    }
+
+                    drawGhostMascot2D(playerX, playerY, now);
+                }
+
+                // HUD Updates
+                const hudScore = document.getElementById('hud-score');
+                const hudTimer = document.getElementById('hud-timer');
+                const trackBar = document.getElementById('meter-track-progress');
+                const boostBar = document.getElementById('meter-boost');
+                const flameBar = document.getElementById('meter-flame');
+                const boostPct = document.getElementById('hud-boost-pct');
+                const flamePct = document.getElementById('hud-flame-pct');
+
+                if (hudScore) hudScore.textContent = String(STATE.score).padStart(6, '0');
+                if (hudTimer) hudTimer.textContent = formatMMSS(STATE.raceTimeLeft);
+                if (trackBar) {
+                    const pct = ((RACE_DURATION_SEC - STATE.raceTimeLeft) / RACE_DURATION_SEC) * 100;
+                    trackBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+                }
+                if (boostBar) boostBar.style.width = `${Math.round(STATE.boost)}%`;
+                if (flameBar) flameBar.style.width = `${Math.round(STATE.flame)}%`;
+                if (boostPct) boostPct.textContent = `${Math.round(STATE.boost)}%`;
+                if (flamePct) flamePct.textContent = `${Math.round(STATE.flame)}%`;
+
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+        })();
+    </script>
+</body>
+</html>
