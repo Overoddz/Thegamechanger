@@ -1,346 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Game Changer — Marketplace & Postcards</title>
-  <style>
-    :root {
-      --bg: #0b0e13;
-      --surface: #141922;
-      --surface-2: #1c2330;
-      --text: #f3f6fa;
-      --muted: #9aa6b8;
-      --accent: #f5b700;
-      --green: #1ea653;
-      --border: rgba(255, 255, 255, 0.08);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    * {
-      box-sizing: border-box;
-    }
+<title>Game Changer™ | Aplash, Inc.</title>
 
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 20px 14px 48px;
-    }
+<style>
 
-    .app-shell {
-      max-width: 520px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
+:root{
+--orange:#ff6b00;
+--dark:#09111f;
+--card:#14243b;
+--light:#ffffff;
+}
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 16px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
-    }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
 
-    .brand {
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
+html{
+scroll-behavior:smooth;
+}
 
-    .balance {
-      color: #6ee7a0;
-      font-weight: 600;
-    }
+body{
+background:linear-gradient(
+180deg,
+#08101c,
+#0f1d34,
+#09111f
+);
+color:white;
+overflow-x:hidden;
+}
 
-    .content {
-      padding: 16px;
-    }
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,.6);
+backdrop-filter:blur(10px);
+padding:18px 40px;
+z-index:999;
+}
 
-    .listing-hero {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #0e1218;
-      border: 1px solid var(--border);
-    }
+.nav-container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
 
-    .listing-hero img {
-      display: block;
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-    }
+.logo{
+font-size:1.7rem;
+font-weight:800;
+color:var(--orange);
+}
 
-    .price-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--accent);
-      color: #111;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-    }
+.nav-links{
+display:flex;
+gap:20px;
+}
 
-    .listing-meta {
-      margin-top: 12px;
-    }
+.nav-links a{
+text-decoration:none;
+color:white;
+font-size:.95rem;
+}
 
-    .listing-meta h1 {
-      margin: 0 0 4px;
-      font-size: 1.25rem;
-    }
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 20px;
+}
 
-    .listing-meta p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+.hero-content{
+max-width:900px;
+animation:fadeUp 1.4s ease;
+}
 
-    .thumbs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
+.hero h1{
+font-size:5rem;
+margin-bottom:20px;
+}
 
-    .thumb-btn {
-      padding: 0;
-      border: 2px solid transparent;
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--surface-2);
-      cursor: pointer;
-    }
+.hero p{
+font-size:1.3rem;
+opacity:.85;
+margin-bottom:30px;
+}
 
-    .thumb-btn.active {
-      border-color: var(--accent);
-    }
+.btn{
+display:inline-block;
+padding:15px 30px;
+margin:10px;
+background:var(--orange);
+color:white;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+transition:.3s;
+}
 
-    .thumb-btn img {
-      display: block;
-      width: 100%;
-      height: 64px;
-      object-fit: cover;
-    }
+.btn:hover{
+transform:translateY(-4px);
+}
 
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-top: 14px;
-    }
+.section{
+padding:100px 30px;
+max-width:1400px;
+margin:auto;
+}
 
-    button.action-btn {
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
+.section-title{
+text-align:center;
+font-size:3rem;
+margin-bottom:50px;
+color:var(--orange);
+}
 
-    .btn-earn {
-      background: var(--green);
-      color: #fff;
-    }
+.grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
 
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+.card{
+background:var(--card);
+padding:25px;
+border-radius:20px;
+transition:.35s;
+}
 
-    .postcard-section {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-    }
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(255,107,0,.3);
+}
 
-    .postcard-section h2 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-    }
+.card h3{
+margin-bottom:15px;
+}
 
-    .postcard-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+.card p{
+opacity:.8;
+line-height:1.6;
+}
 
-    .postcard-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-    }
+.highlight{
+color:var(--orange);
+}
 
-    .postcard-card.selected {
-      outline: 2px solid var(--accent);
-    }
+.ghost{
+position:fixed;
+right:25px;
+bottom:25px;
+width:75px;
+height:75px;
+background:var(--orange);
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:2rem;
+cursor:pointer;
+box-shadow:0 0 30px rgba(255,107,0,.7);
+animation:float 3s infinite;
+}
 
-    .postcard-card img {
-      display: block;
-      width: 100%;
-      height: 110px;
-      object-fit: cover;
-    }
+footer{
+background:#000;
+padding:60px 20px;
+text-align:center;
+margin-top:50px;
+}
 
-    .postcard-card .label {
-      padding: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+footer p{
+margin:8px 0;
+opacity:.7;
+}
 
-    .status-bar {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      color: var(--muted);
-      font-size: 0.85rem;
-      min-height: 38px;
-    }
-  </style>
+@keyframes float{
+50%{
+transform:translateY(-10px);
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <span class="brand">The Game Changer // Marketplace</span>
-      <span class="balance" id="balance-display">$1,340.00</span>
-    </header>
 
-    <main class="content">
-      <section class="listing-hero">
-        <img id="hero-image" alt="Featured listing" />
-        <span class="price-badge" id="listing-price">$8,500</span>
-      </section>
+<nav>
+<div class="nav-container">
 
-      <div class="listing-meta">
-        <h1 id="listing-title">Yamaha R1 Motorcycle</h1>
-        <p id="listing-sub">2021 Yamaha YZF-R1 · Los Angeles, CA · 12,460 miles</p>
-      </div>
+<div class="logo">
+GAME CHANGER™
+</div>
 
-      <div class="thumbs" id="thumb-strip"></div>
-
-      <div class="actions">
-        <button class="action-btn btn-earn" id="share-btn" type="button">
-          Share &amp; Earn 3% ($255)
-        </button>
-        <button class="action-btn btn-secondary" id="send-postcard-btn" type="button">
-          Send Postcard
-        </button>
-      </div>
-
-      <section class="postcard-section">
-        <h2>Postcard Creator</h2>
-        <div class="postcard-grid" id="postcard-grid"></div>
-        <div class="status-bar" id="status-bar">
-          Select a thumbnail or postcard to preview.
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    // Root GitHub Pages URL for Overoddz/github.io/Thegamechanger
-    const ASSET_BASE = "https://overoddz.github.io/Thegamechanger/";
-
-    // Update these filenames to match exact files in the repository root
-    const config = {
-      listing: {
-        title: "Yamaha R1 Motorcycle",
-        subtitle: "2021 Yamaha YZF-R1 · Los Angeles, CA · 12,460 miles",
-        price: "$8,500",
-        commission: 255,
-        hero: "yamaha-r1.jpg",
-        gallery: [
-          "yamaha-r1.jpg",
-          "thumb-2.jpg",
-          "thumb-3.jpg",
-          "thumb-4.jpg"
-        ]
-      },
-      postcards: [
-        { title: "Major Barkley", file: "postcard-1.jpg" },
-        { title: "Barnaby", file: "postcard-2.jpg" },
-        { title: "Fox Edition", file: "postcard-3.jpg" }
-      ]
-    };
-
-    let balance = 1340.0;
-    let selectedPostcard = config.postcards[0];
-
-    const heroImg = document.getElementById("hero-image");
-    const thumbStrip = document.getElementById("thumb-strip");
-    const postcardGrid = document.getElementById("postcard-grid");
-    const statusBar = document.getElementById("status-bar");
-    const balanceDisplay = document.getElementById("balance-display");
-
-    function assetUrl(filename) {
-      return `${ASSET_BASE}${filename}`;
-    }
-
-    function setHeroImage(filename, index) {
-      heroImg.src = assetUrl(filename);
-      document.querySelectorAll(".thumb-btn").forEach((btn, i) => {
-        btn.classList.toggle("active", i === index);
-      });
-    }
-
-    document.getElementById("listing-title").textContent = config.listing.title;
-    document.getElementById("listing-sub").textContent = config.listing.subtitle;
-    document.getElementById("listing-price").textContent = config.listing.price;
-
-    setHeroImage(config.listing.hero, 0);
-
-    config.listing.gallery.forEach((file, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `thumb-btn${idx === 0 ? " active" : ""}`;
-      btn.innerHTML = `<img src="${assetUrl(file)}" alt="${config.listing.title} view ${idx + 1}" />`;
-      btn.addEventListener("click", () => setHeroImage(file, idx));
-      thumbStrip.appendChild(btn);
-    });
-
-    config.postcards.forEach((pc, idx) => {
-      const card = document.createElement("div");
-      card.className = `postcard-card${idx === 0 ? " selected" : ""}`;
-      card.innerHTML = `
-        <img src="${assetUrl(pc.file)}" alt="${pc.title}" />
-        <div class="label">${pc.title}</div>
-      `;
-      card.addEventListener("click", () => {
-        selectedPostcard = pc;
-        document.querySelectorAll(".postcard-card").forEach((el, i) => {
-          el.classList.toggle("selected", i === idx);
-        });
-        statusBar.textContent = `Selected postcard: "${pc.title}" (${assetUrl(pc.file)})`;
-      });
-      postcardGrid.appendChild(card);
-    });
-
-    document.getElementById("share-btn").addEventListener("click", () => {
-      balance += config.listing.commission;
-      balanceDisplay.textContent = `$${balance.toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
-      statusBar.textContent = `Share link copied! Earned +$${config.listing.commission}.00 commission.`;
-    });
-
-    document.getElementById("send-postcard-btn").addEventListener("click", () => {
-      statusBar.textContent = `Queued postcard "${selectedPostcard.title}" for ${config.listing.title}.`;
-    });
-  </script>
-</body>
-</html>
+<div class="nav-links">
+<a href="#marketplace"
