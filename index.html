@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ghost of Sunrise: Game Changer — APLASH INC.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-space: #050814;
+            --glass-bg: rgba(11, 17, 34, 0.86);
+            --glass-border: rgba(255, 168, 52, 0.34);
+            --accent-amber: #ffb830;
+            --accent-orange: #f97316;
+            --accent-cyan: #22d3ee;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 18%, #131c3d 0%, #070b1a 52%, #03050c 100%);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+        }
+
+        .font-display {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        }
+
+        .mascot-intro-frame {
+            background:
+                radial-gradient(circle at 50% 24%, rgba(34, 211, 238, 0.22), transparent 55%),
+                radial-gradient(circle at 50% 78%, rgba(249, 115, 22, 0.28), rgba(8, 13, 28, 0.96) 78%);
+            border: 1px solid rgba(34, 211, 238, 0.38);
+            box-shadow: inset 0 0 28px rgba(34, 211, 238, 0.12);
+        }
+
+        @keyframes mascotFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-7px) rotate(1.2deg); }
+        }
+
+        @keyframes portalSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes warpFlash {
+            0% { opacity: 0; transform: scale(0.95); }
+            45% { opacity: 0.95; transform: scale(1.04); }
+            100% { opacity: 0; transform: scale(1.16); }
+        }
+
+        .mascot-hero-float {
+            animation: mascotFloat 3.2s ease-in-out infinite;
+        }
+
+        .portal-ring-anim {
+            animation: portalSpin 14s linear infinite;
+        }
+
+        .warp-overlay-active {
+            animation: warpFlash 0.65s ease-out forwards;
+        }
+
+        .arcade-btn {
+            transition: all 0.16s ease;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 11px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .arcade-btn:hover {
+            transform: translateY(-1px);
+            border-color: rgba(255, 184, 48, 0.72);
+        }
+
+        .arcade-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .arcade-btn.active {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.36), rgba(255, 184, 48, 0.2));
+            border-color: var(--accent-amber);
+            color: #fff;
+            box-shadow: 0 0 18px rgba(249, 115, 22, 0.36);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ea580c, #f97316, #fbbf24);
+            color: #fff;
+            border-color: rgba(255, 237, 213, 0.55);
+            box-shadow: 0 8px 24px rgba(249, 115, 22, 0.42);
+        }
+
+        .btn-cyan {
+            background: linear-gradient(135deg, #0284c7, #06b6d4, #22d3ee);
+            color: #fff;
+            border-color: rgba(165, 243, 252, 0.55);
+            box-shadow: 0 8px 22px rgba(6, 182, 212, 0.36);
+        }
+
+        .era-pill {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .era-pill.active {
+            color: #fff;
+            border-color: var(--accent-cyan);
+            background: rgba(8, 145, 178, 0.38);
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.32);
+        }
+
+        .meter-track {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(30, 41, 59, 0.92);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .meter-fill-cyan {
+            height: 100%;
+            background: linear-gradient(90deg, #06b6d4, #67e8f9);
+            transition: width 0.1s linear;
+        }
+
+        .meter-fill-amber {
+            height: 100%;
+            background: linear-gradient(90deg, #ea580c, #fbbf24);
+            transition: width 0.1s linear;
+        }
+
+        .toast-banner {
+            position: fixed;
+            top: 76px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            z-index: 60;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.24s ease;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 184, 48, 0.6);
+            background: rgba(10, 15, 30, 0.94);
+            color: #fef3c7;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        canvas#game-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Live 2D Sunrise Causeway Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Portal Warp Flash -->
+    <div id="portal-warp-flash" class="pointer-events-none fixed inset-0 z-50 hidden items-center justify-center bg-gradient-to-r from-orange-500/35 via-cyan-400/35 to-amber-300/35 backdrop-blur-sm">
+        <div class="font-display text-xl sm:text-3xl font-black tracking-widest uppercase text-white drop-shadow-[0_0_24px_rgba(34,211,238,0.95)]">
+            PORTAL SHIFT // 3025 ↔ 1888–1981
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-banner">Sunrise Corridor Active</div>
+
+    <!-- INTRO PORTAL GATEWAY OVERLAY -->
+    <div id="intro-overlay" class="fixed inset-0 z-30 flex items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-4xl w-full p-5 sm:p-7 border-amber-400/40 my-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <!-- Left: APLASH INC. Crest + Game Changer Ghost Mascot -->
+                <div class="md:col-span-5 flex flex-col items-center justify-center">
+                    <div class="relative mascot-intro-frame rounded-2xl p-4 w-full max-w-[248px] flex flex-col items-center justify-center overflow-hidden">
+                        <div class="pointer-events-none absolute inset-2 rounded-full border border-dashed border-cyan-400/45 portal-ring-anim"></div>
+
+                        <!-- Small Selective APLASH INC. Badge Above Ghost Mascot -->
+                        <div class="relative z-20 mb-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/90 border border-cyan-400/60 shadow-[0_0_12px_rgba(34,211,238,0.3)]">
+                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                            <span class="text-[9.5px] font-bold tracking-[0.14em] uppercase text-cyan-200">APLASH INC.</span>
+                        </div>
+
+                        <!-- Game Changer Ghost Mascot SVG -->
+                        <svg viewBox="0 0 260 320" class="relative z-10 w-[86%] max-h-[235px] h-auto mascot-hero-float drop-shadow-[0_14px_24px_rgba(0,0,0,0.88)]" role="img" aria-label="Game Changer Ghost Mascot">
+                            <defs>
+                                <linearGradient id="ghostBodyGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff" />
+                                    <stop offset="55%" stop-color="#f1f5f9" />
+                                    <stop offset="100%" stop-color="#94a3b8" />
+                                </linearGradient>
+                                <linearGradient id="flameOrangeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#fef08a" />
+                                    <stop offset="35%" stop-color="#fb923c" />
+                                    <stop offset="100%" stop-color="#c2410c" />
+                                </linearGradient>
+                                <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#cbd5e1" />
+                                    <stop offset="55%" stop-color="#475569" />
+                                    <stop offset="100%" stop-color="#1e293b" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Raised Arms -->
+                            <path d="M68 152 C52 118, 42 88, 36 64 L58 58 C66 84, 76 112, 90 138 Z" fill="url(#ghostBodyGrad)" stroke="#090d16" stroke-width="5.5" stroke-linejoin="round" />
+                            <ellipse cx="45" cy="59" rx="16" ry="7.5" transform="rotate(-14 45 59)" fill="#f97316" stroke="#090d16" stroke-width="4.5" />
+                            <circle cx="42" cy="40" r="15" fill="#ffffff" stroke="#090d16" stroke-width="4.5" />
+
+                            <path d="M192 152 C208 118, 218 88, 224 64 L202 58 C194 84, 184 112, 170 138 Z" fill="url(#ghostBodyGrad)" stroke="#090d16" stroke-width="5.5" stroke-linejoin="round" />
+                            <ellipse cx="215" cy="59" rx="16" ry="7.5" transform="rotate(14 215 59)" fill="#f97316" stroke="#090d16" stroke-width="4.5" />
+                            <circle cx="218" cy="40" r="15" fill="#ffffff" stroke="#090d16" stroke-width="4.5" />
+
+                            <!-- Ghost Body & Flame Tail -->
+                            <path d="M84 84 C84 58, 176 58, 176 84 L188 164 C195 202, 214 232, 230 254 C212 254, 198 244, 188 232 C190 258, 198 282, 210 298 C184 296, 166 278, 160 254 C154 282, 144 302, 130 314 C118 300, 110 278, 106 254 C96 278, 76 296, 52 300 C66 280, 72 256, 72 230 C62 244, 48 254, 30 254 C46 232, 65 202, 72 164 Z" fill="url(#ghostBodyGrad)" stroke="#090d16" stroke-width="6" stroke-linejoin="round" />
+
+                            <!-- Flame Tail Tips -->
+                            <path d="M84 232 C76 260, 64 282, 54 296 C76 290, 90 270, 98 244 Z" fill="url(#flameOrangeGrad)" />
+                            <path d="M176 232 C184 260, 196 282, 206 296 C184 290, 170 270, 162 244 Z" fill="url(#flameOrangeGrad)" />
+
+                            <!-- Original Cheeky Face with Tongue Out -->
+                            <path d="M90 107 L120 117" stroke="#090d16" stroke-width="6" stroke-linecap="round" />
+                            <path d="M170 107 L140 117" stroke="#090d16" stroke-width="6" stroke-linecap="round" />
+                            <ellipse cx="109" cy="124" rx="8.5" ry="10.5" fill="#090d16" />
+                            <circle cx="106" cy="120" r="3.2" fill="#ffffff" />
+                            <ellipse cx="151" cy="124" rx="8.5" ry="10.5" fill="#090d16" />
+                            <circle cx="148" cy="120" r="3.2" fill="#ffffff" />
+                            <path d="M96 144 C116 158, 146 156, 165 138" fill="none" stroke="#090d16" stroke-width="5.2" stroke-linecap="round" />
+                            <path d="M134 150 C136 169, 154 171, 156 150 Z" fill="#fb7185" stroke="#090d16" stroke-width="4.2" stroke-linejoin="round" />
+
+                            <!-- Compact Chest Pill Badge Inside Torso -->
+                            <rect x="86" y="170" width="88" height="36" rx="9" fill="#090d16" fill-opacity="0.88" stroke="#fb923c" stroke-width="2" />
+                            <text x="130" y="186" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="13" fill="#fdba74">GAME</text>
+                            <text x="130" y="200" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="11.5" fill="#fb923c">CHANGER</text>
+
+                            <!-- Cap & GC Crest -->
+                            <path d="M80 86 C80 48, 180 48, 180 86 Z" fill="url(#capGrad)" stroke="#090d16" stroke-width="5.5" stroke-linejoin="round" />
+                            <path d="M68 85 C102 99, 154 99, 188 83 C172 75, 102 74, 68 85 Z" fill="#334155" stroke="#090d16" stroke-width="5" stroke-linejoin="round" />
+                            <path d="M114 57 L146 57 L144 75 L130 84 L116 75 Z" fill="#f97316" stroke="#090d16" stroke-width="3.6" stroke-linejoin="round" />
+                            <text x="130" y="73" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="11.5" fill="#ffffff">GC</text>
+                        </svg>
+                    </div>
+                    <div id="intro-title-badge" class="mt-2.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-[10.5px] font-display tracking-wider uppercase text-cyan-200 text-center">
+                        3025 QUANTUM // GAME CHANGER
+                    </div>
+                </div>
+
+                <!-- Right: Portal Story, Stages, Add-ons & Launch Controls -->
+                <div class="md:col-span-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-400/40 text-[11px] font-display tracking-wider uppercase text-amber-300">
+                            3025 ↔ 1888–1981 Sunrise Corridor
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-display">NY-27 • LONG ISLAND</span>
+                    </div>
+
+                    <h1 class="font-display text-xl sm:text-2xl font-black tracking-wide uppercase text-white leading-tight">
+                        The Ghost of Sunrise: <span id="dynamic-gc-title" class="text-amber-400">Game Changer</span>
+                    </h1>
+
+                    <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Begin in <strong class="text-cyan-300">3025</strong> and warp across <strong class="text-amber-300">Robert Moses’s 1888–1981 Long Island</strong> parkway engineering era and <strong class="text-orange-300">2026 NY-27</strong>. Complete the <strong class="text-white">3:00 Major Barkley track</strong> to unlock your prize, e-postcard, and special mission.
+                    </p>
+
+                    <!-- Era Stage Selector -->
+                    <div class="mt-3">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-1.5 font-display">Select Starting Era Stage</div>
+                        <div class="flex flex-wrap gap-1.5" id="intro-era-pills">
+                            <button type="button" class="era-pill active" data-era="3025">3025 Quantum</button>
+                            <button type="button" class="era-pill" data-era="1888-1981">1888–1981 Moses</button>
+                            <button type="button" class="era-pill" data-era="2026">2026 NY-27</button>
+                        </div>
+                    </div>
+
+                    <!-- Add-Ons & Loadout Strip -->
+                    <div class="mt-3 grid grid-cols-3 gap-2 text-center text-[11px]">
+                        <button type="button" id="intro-ride-shoes" class="arcade-btn active p-2 flex-col bg-slate-900/80">
+                            <span class="text-base">👟</span>
+                            <span class="font-display text-[10px] text-amber-300">Fly Shoes</span>
+                        </button>
+                        <button type="button" id="intro-ride-board" class="arcade-btn p-2 flex-col bg-slate-900/80">
+                            <span class="text-base">🗡️</span>
+                            <span class="font-display text-[10px] text-cyan-300">Dagger Board</span>
+                        </button>
+                        <button type="button" id="btn-open-pages" class="arcade-btn p-2 flex-col bg-slate-900/80 border-cyan-400/40">
+                            <span class="text-base">🧭</span>
+                            <span class="font-display text-[10px] text-cyan-200">Portal Pages</span>
+                        </button>
+                    </div>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                        <button id="btn-start-race" type="button" class="arcade-btn btn-orange px-5 py-2.5 font-display text-xs sm:text-sm font-bold tracking-wider uppercase">
+                            Enter Sunrise Portal (3:00) ▶
+                        </button>
+                        <button id="btn-open-sales" type="button" class="arcade-btn btn-cyan px-4 py-2.5 font-display text-xs font-bold tracking-wider uppercase">
+                            🖼️ 0D Sales &amp; Garage
+                        </button>
+                        <button id="btn-exit-intro" type="button" class="arcade-btn px-3.5 py-2.5 text-xs bg-slate-900/90 text-slate-300">
+                            ✕ Close Portal
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIVE RACE HUD -->
+    <div id="hud-layer" class="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-3 sm:p-4">
+        <!-- Top Bar -->
+        <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="glass-card pointer-events-auto rounded-2xl px-3.5 py-2.5 flex flex-col gap-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+                    <span class="text-[10px] font-bold tracking-widest uppercase text-cyan-300">APLASH INC.</span>
+                    <span class="text-slate-600">•</span>
+                    <span class="font-display text-xs sm:text-sm font-black uppercase text-white">
+                        Ghost of Sunrise <span id="hud-gc-title" class="text-amber-400">// Game Changer</span>
+                    </span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5" id="hud-era-pills">
+                    <button type="button" class="era-pill active" data-era="3025">3025 Future</button>
+                    <button type="button" class="era-pill" data-era="1888-1981">1888–1981 Moses</button>
+                    <button type="button" class="era-pill" data-era="2026">2026 NY-27</button>
+                </div>
+            </div>
+
+            <div class="glass-card pointer-events-auto rounded-2xl px-3.5 py-2.5 flex items-center gap-3 sm:gap-4">
+                <div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400">Score</div>
+                    <div id="hud-score" class="font-display text-base sm:text-lg font-bold text-amber-300">000000</div>
+                </div>
+                <div class="h-7 w-px bg-slate-700/80"></div>
+                <div class="min-w-[84px]">
+                    <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-cyan-300">
+                        <span>Track</span>
+                        <span id="hud-timer" class="font-display font-bold text-white">03:00</span>
+                    </div>
+                    <div class="meter-track mt-1">
+                        <div id="meter-timer" class="meter-fill-cyan" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="h-7 w-px bg-slate-700/80 hidden sm:block"></div>
+                <div class="hidden sm:block w-24">
+                    <div class="flex justify-between text-[10px] uppercase text-slate-400 mb-0.5">
+                        <span>Boost</span>
+                        <span id="hud-boost-pct" class="text-cyan-300">100%</span>
+                    </div>
+                    <div class="meter-track mb-1">
+                        <div id="meter-boost" class="meter-fill-cyan" style="width: 100%;"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] uppercase text-slate-400 mb-0.5">
+                        <span>Sunfire</span>
+                        <span id="hud-flame-pct" class="text-amber-300">100%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div id="meter-flame" class="meter-fill-amber" style="width: 100%;"></div>
+                    </div>
+                </div>
+                <div class="h-7 w-px bg-slate-700/80"></div>
+                <div class="flex items-center gap-1.5">
+                    <button id="btn-hud-sales" type="button" class="arcade-btn px-2.5 py-1.5 text-xs bg-slate-900/90 text-amber-200" title="0D Sales & Garage">🖼️ Sales</button>
+                    <button id="btn-hud-pages" type="button" class="arcade-btn px-2.5 py-1.5 text-xs bg-slate-900/90 text-cyan-200" title="Portal Pages & Audio Lab">🧭 Pages</button>
+                    <button id="btn-hud-pause" type="button" class="arcade-btn px-2.5 py-1.5 text-xs bg-slate-900/90 text-slate-200" title="Pause">❚❚</button>
+                    <button id="btn-hud-exit" type="button" class="arcade-btn px-2.5 py-1.5 text-xs bg-rose-950/80 border-rose-500/40 text-rose-200" title="Return to Portal Gateway">Exit</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Touch & Action Deck -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="glass-card pointer-events-auto rounded-2xl p-2 flex items-center gap-1.5">
+                <button id="btn-hud-shoes" type="button" class="arcade-btn active px-2.5 py-1.5 text-xs">👟 Shoes</button>
+                <button id="btn-hud-board" type="button" class="arcade-btn px-2.5 py-1.5 text-xs">🗡️ Board</button>
+                <button id="btn-hud-mute" type="button" class="arcade-btn px-2.5 py-1.5 text-xs bg-slate-900/80 text-amber-300">🔊</button>
+            </div>
+
+            <div class="glass-card pointer-events-auto rounded-2xl p-2 flex items-center gap-1.5">
+                <button id="pad-left" type="button" class="arcade-btn px-3.5 py-2 text-xs bg-slate-900/90">◀</button>
+                <button id="pad-right" type="button" class="arcade-btn px-3.5 py-2 text-xs bg-slate-900/90">▶</button>
+                <button id="pad-360" type="button" class="arcade-btn px-2.5 py-2 text-xs bg-slate-900/90 text-amber-300">↻ 360°</button>
+                <button id="pad-boost" type="button" class="arcade-btn btn-cyan px-3 py-2 text-xs">⚡ Boost</button>
+                <button id="pad-flame" type="button" class="arcade-btn btn-orange px-3 py-2 text-xs">🔥 Flame</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PORTAL PAGES & AUDIO LAB MODAL -->
+    <div id="pages-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-2xl w-full p-5 sm:p-6 border-cyan-400/40 my-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/80">
+                <div>
+                    <div class="text-[10px] font-display uppercase tracking-widest text-cyan-300">APLASH INC. // PORTAL DIRECTORY</div>
+                    <h2 class="font-display text-lg sm:text-xl font-black uppercase text-white">Portal Pages &amp; Tools</h2>
+                </div>
+                <button id="btn-close-pages" type="button" class="arcade-btn px-3 py-1.5 text-xs bg-slate-900 text-slate-200">✕ Close</button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mt-3">
+                <button type="button" class="era-pill active page-tab-btn" data-tab="archive">Corridor Archive</button>
+                <button type="button" class="era-pill page-tab-btn" data-tab="audio">Audio &amp; Custom Track</button>
+                <button type="button" class="era-pill page-tab-btn" data-tab="links">Links &amp; Missions</button>
+            </div>
+
+            <!-- Tab 1: Archive -->
+            <div id="page-tab-archive" class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/70">
+                    <div class="font-display text-xs font-bold text-cyan-300">3025 // Quantum Sunrise Causeway</div>
+                    <p class="mt-1 text-xs text-slate-300">Elevated anti-gravity transit lanes suspended over Great South Bay with zero-emission slipstream gates.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/70">
+                    <div class="font-display text-xs font-bold text-amber-300">1888–1981 // Robert Moses Parkway Era</div>
+                    <p class="mt-1 text-xs text-slate-300">Stone-faced bridges, Jones Beach Causeway water tower, and Southern State / Sunrise Highway drafting heritage.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/70">
+                    <div class="font-display text-xs font-bold text-orange-300">2026 // NY-27 Modern Corridor</div>
+                    <p class="mt-1 text-xs text-slate-300">South Shore commuter pulse connecting Queens, Nassau, and Suffolk toward Montauk Point.</p>
+                </div>
+            </div>
+
+            <!-- Tab 2: Custom Audio Loader & Radio -->
+            <div id="page-tab-audio" class="mt-4 hidden space-y-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700/70">
+                    <div class="font-display font-bold text-amber-300 mb-1">Load Your Own Major Barkley / Custom MP3 Track</div>
+                    <p class="text-slate-300 mb-2.5">Select a local audio file from your device to soundtrack the 3:00 Sunrise run.</p>
+                    <input id="custom-audio-input" type="file" accept="audio/*" class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-cyan-500/20 file:text-cyan-200 file:font-semibold" />
+                    <audio id="custom-audio-player" controls class="w-full mt-2.5 hidden"></audio>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="arcade-btn px-3 py-1.5 bg-slate-900 text-cyan-200 radio-select-btn" data-station="0">Synth 3025</button>
+                    <button type="button" class="arcade-btn px-3 py-1.5 bg-slate-900 text-amber-200 radio-select-btn" data-station="1">Moses Brass</button>
+                    <button type="button" class="arcade-btn px-3 py-1.5 bg-slate-900 text-orange-200 radio-select-btn" data-station="2">Ghost Pulse</button>
+                </div>
+            </div>
+
+            <!-- Tab 3: Links & Missions -->
+            <div id="page-tab-links" class="mt-4 hidden space-y-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/70 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-display font-bold text-white">Mission 01: Jones-to-Montauk Relay</div>
+                        <div class="text-slate-400">Warp through all 3 eras and reach 2,000+ pts in 3:00.</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-200 font-display text-[10px]">ACTIVE</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/70 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="font-display font-bold text-amber-300">0D Sales Gallery &amp; Garage</div>
+                        <div class="text-slate-400">Flat 0D sales photos linked into the portal &amp; garage</div>
+                    </div>
+                    <button type="button" id="btn-jump-sales-from-pages" class="arcade-btn btn-orange px-3 py-1.5 text-[11px]">Open 0D Sales &amp; Garage</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 0D SALES, GARAGE & E-POSTCARD HUB MODAL -->
+    <div id="finish-overlay" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-3xl w-full p-5 sm:p-6 border-amber-400/50 my-auto">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-700/80">
+                <div>
+                    <div class="text-[10px] font-display uppercase tracking-widest text-amber-400">APLASH INC. // 0D SALES &amp; GARAGE PORTAL</div>
+                    <h2 id="finish-heading" class="font-display text-lg sm:text-xl font-black uppercase text-white">
+                        0D Real Sales Pictures &amp; Sunrise Garage
+                    </h2>
+                </div>
+                <button id="btn-close-finish" type="button" class="arcade-btn px-3 py-1.5 text-xs bg-slate-900 text-slate-200">✕ Close</button>
+            </div>
+
+            <!-- 0D Flat Real-Picture Sales Grid (Links into the Portal) -->
+            <div class="mt-3.5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10.5px] font-display uppercase tracking-wider text-cyan-300">0D Portal Sales Showcase (Click Any Picture to Launch in Portal)</span>
+                    <span class="text-[10px] text-slate-400">0-Dimension Flat View</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <!-- Sale Item 1 -> Links into Portal (Fly Shoes + 3025) -->
+                    <button type="button" class="portal-sale-card text-left rounded-xl overflow-hidden bg-slate-900 border border-slate-700/80 hover:border-amber-400 transition-colors" data-portal-era="3025" data-portal-ride="shoes" data-portal-label="Sunfire Jet-Thruster Shoes">
+                        <div class="relative w-full h-32 bg-slate-950 overflow-hidden">
+                            <svg viewBox="0 0 320 160" class="w-full h-full block" role="img" aria-label="Sunfire Jet-Thruster Shoes">
+                                <defs>
+                                    <linearGradient id="sale1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#1e1b4b"/>
+                                        <stop offset="100%" stop-color="#090d16"/>
+                                    </linearGradient>
+                                    <linearGradient id="shoeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#f97316"/>
+                                        <stop offset="100%" stop-color="#fbbf24"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="160" fill="url(#sale1Bg)"/>
+                                <ellipse cx="160" cy="130" rx="95" ry="12" fill="#22d3ee" opacity="0.22"/>
+                                <path d="M72 104 L112 64 L154 78 L224 88 C242 92, 248 106, 238 114 L74 114 Z" fill="url(#shoeGrad)" stroke="#fff" stroke-width="2.5"/>
+                                <path d="M64 106 L34 100 L54 114 Z" fill="#22d3ee"/>
+                                <text x="16" y="24" font-family="Orbitron, sans-serif" font-size="10" font-weight="700" fill="#a5f3fc">0D PHOTO // ITEM 01</text>
+                            </svg>
+                            <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-slate-950/90 border border-amber-400/50 text-[10px] font-display font-bold text-amber-300">$149</span>
+                        </div>
+                        <div class="p-2.5">
+                            <div class="font-display text-xs font-bold text-white">Sunfire Fly Shoes</div>
+                            <div class="text-[11px] text-cyan-300 mt-0.5">Links into 3025 Portal →</div>
+                        </div>
+                    </button>
+
+                    <!-- Sale Item 2 -> Links into Portal (Dagger Hoverboard + 2026) -->
+                    <button type="button" class="portal-sale-card text-left rounded-xl overflow-hidden bg-slate-900 border border-slate-700/80 hover:border-cyan-400 transition-colors" data-portal-era="2026" data-portal-ride="board" data-portal-label="Golden Dagger Deck">
+                        <div class="relative w-full h-32 bg-slate-950 overflow-hidden">
+                            <svg viewBox="0 0 320 160" class="w-full h-full block" role="img" aria-label="Golden Dagger Deck">
+                                <defs>
+                                    <linearGradient id="sale2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#083344"/>
+                                        <stop offset="100%" stop-color="#090d16"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="160" fill="url(#sale2Bg)"/>
+                                <ellipse cx="160" cy="128" rx="108" ry="12" fill="#f97316" opacity="0.28"/>
+                                <polygon points="55,92 225,84 268,94 225,104 55,98" fill="#fbbf24" stroke="#ffffff" stroke-width="2.5"/>
+                                <line x1="85" y1="94" x2="215" y2="94" stroke="#090d16" stroke-width="3"/>
+                                <text x="16" y="24" font-family="Orbitron, sans-serif" font-size="10" font-weight="700" fill="#fde68a">0D PHOTO // ITEM 02</text>
+                            </svg>
+                            <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-slate-950/90 border border-cyan-400/50 text-[10px] font-display font-bold text-cyan-300">$220</span>
+                        </div>
+                        <div class="p-2.5">
+                            <div class="font-display text-xs font-bold text-white">Golden Dagger Deck</div>
+                            <div class="text-[11px] text-cyan-300 mt-0.5">Links into NY-27 Portal →</div>
+                        </div>
+                    </button>
+
+                    <!-- Sale Item 3 -> Links into Portal (1888-1981 Moses Edition) -->
+                    <button type="button" class="portal-sale-card text-left rounded-xl overflow-hidden bg-slate-900 border border-slate-700/80 hover:border-orange-400 transition-colors" data-portal-era="1888-1981" data-portal-ride="shoes" data-portal-label="Moses Era Collector Pass">
+                        <div class="relative w-full h-32 bg-slate-950 overflow-hidden">
+                            <svg viewBox="0 0 320 160" class="w-full h-full block" role="img" aria-label="1888-1981 Parkway Edition">
+                                <defs>
+                                    <linearGradient id="sale3Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#431407"/>
+                                        <stop offset="100%" stop-color="#090d16"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="160" fill="url(#sale3Bg)"/>
+                                <rect x="148" y="34" width="24" height="92" rx="4" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+                                <polygon points="142,36 160,16 178,36" fill="#fb923c" stroke="#fef3c7" stroke-width="2"/>
+                                <path d="M36 126 Q160 88 284 126" fill="none" stroke="#fbbf24" stroke-width="4"/>
+                                <text x="16" y="24" font-family="Orbitron, sans-serif" font-size="10" font-weight="700" fill="#fdba74">0D PHOTO // ITEM 03</text>
+                            </svg>
+                            <span class="absolute top-2 right-2 px-2 py-0.5 rounded bg-slate-950/90 border border-orange-400/50 text-[10px] font-display font-bold text-orange-300">$75</span>
+                        </div>
+                        <div class="p-2.5">
+                            <div class="font-display text-xs font-bold text-white">1888–1981 Parkway Pass</div>
+                            <div class="text-[11px] text-cyan-300 mt-0.5">Links into Moses Portal →</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GARAGE SECTION (ONLY Garage Links to islandpowersports.com) -->
+            <div class="mt-4 rounded-2xl bg-slate-900/95 border border-orange-400/45 p-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div>
+                        <div class="text-[10px] font-display uppercase tracking-widest text-orange-400">SUNRISE GARAGE BAY // REAL MACHINES</div>
+                        <div class="font-display text-xs sm:text-sm font-bold text-white">Garage Inventory (Direct Link to Island Power Sports)</div>
+                    </div>
+                    <a href="https://www.islandpowersports.com" target="_blank" rel="noopener noreferrer" class="arcade-btn btn-orange px-3 py-1.5 text-[11px] font-display uppercase">
+                        Visit Garage: islandpowersports.com ↗
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a href="https://www.islandpowersports.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl bg-slate-950/90 border border-slate-700/80 hover:border-orange-400 p-2 transition-colors">
+                        <svg viewBox="0 0 120 90" class="w-20 h-16 rounded-lg bg-slate-900 shrink-0" role="img" aria-label="Garage Bay 01 Sport Bike">
+                            <rect width="120" height="90" fill="#0f172a"/>
+                            <circle cx="32" cy="64" r="15" fill="none" stroke="#fb923c" stroke-width="4"/>
+                            <circle cx="88" cy="64" r="15" fill="none" stroke="#fb923c" stroke-width="4"/>
+                            <path d="M32 64 L52 40 L76 40 L88 64 M48 40 L64 28 L82 34" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                        <div>
+                            <div class="font-display text-xs font-bold text-white">Garage Bay 01 • Sport &amp; Cruiser</div>
+                            <div class="text-[11px] text-amber-300 mt-0.5">islandpowersports.com ↗</div>
+                        </div>
+                    </a>
+                    <a href="https://www.islandpowersports.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl bg-slate-950/90 border border-slate-700/80 hover:border-orange-400 p-2 transition-colors">
+                        <svg viewBox="0 0 120 90" class="w-20 h-16 rounded-lg bg-slate-900 shrink-0" role="img" aria-label="Garage Bay 02 Powersports">
+                            <rect width="120" height="90" fill="#0f172a"/>
+                            <circle cx="30" cy="64" r="14" fill="none" stroke="#22d3ee" stroke-width="4"/>
+                            <circle cx="90" cy="64" r="14" fill="none" stroke="#22d3ee" stroke-width="4"/>
+                            <rect x="28" y="36" width="64" height="18" rx="6" fill="#f97316"/>
+                        </svg>
+                        <div>
+                            <div class="font-display text-xs font-bold text-white">Garage Bay 02 • Powersports &amp; ATV</div>
+                            <div class="text-[11px] text-amber-300 mt-0.5">islandpowersports.com ↗</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Prize & E-Postcard Dispatch Strip -->
+            <div class="mt-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-cyan-500/15 border border-amber-400/35 p-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <div class="text-[10px] font-display uppercase text-amber-300">🏆 E-Postcard &amp; Mission Pass</div>
+                    <div id="prize-name" class="font-display text-xs font-bold text-white">Golden Dagger Crest &amp; Full Track Key</div>
+                    <div id="mission-title" class="text-[11px] text-cyan-200">Operation: Jones-to-Montauk Quantum Relay (<span id="mission-code">GC-3025-SUNRISE</span>)</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-[10px] uppercase text-slate-400">Score</div>
+                    <div id="finish-score" class="font-display text-sm font-black text-amber-300">000000</div>
+                </div>
+            </div>
+
+            <div id="postcard-claim-status" class="hidden mt-2 text-xs font-semibold text-cyan-300"></div>
+
+            <div class="mt-3.5 flex flex-wrap items-center justify-end gap-2">
+                <button id="btn-claim-postcard" type="button" class="arcade-btn btn-cyan px-4 py-2 text-xs font-display uppercase">
+                    Claim &amp; Copy Postcard
+                </button>
+                <button id="btn-restart-race" type="button" class="arcade-btn btn-orange px-4 py-2 text-xs font-display uppercase">
+                    Play 3:00 Run ▶
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const RACE_DURATION_SEC = 180;
+
+            const STATE = {
+                started: false,
+                paused: false,
+                finished: false,
+                era: '3025',
+                ride: 'shoes',
+                score: 0,
+                bestScore: Number(localStorage.getItem('gos_aplash_best') || 0),
+                raceTimeLeft: RACE_DURATION_SEC,
+                boost: 100,
+                flame: 100,
+                boosting: false,
+                laneIndex: 0, // -1 left, 0 center, 1 right
+                playerX: 0,
+                spinAngle: 0,
+                flameFlash: 0,
+                muted: false,
+                station: 0
+            };
+
+            const ERAS = {
+                '3025': {
+                    badge: '3025 QUANTUM // GAME CHANGER',
+                    title: 'Game Changer 3025',
+                    skyTop: '#060a1f',
+                    skyHorizon: '#162447',
+                    road: '#0f172a',
+                    lane: '#22d3ee',
+                    sun: '#fb923c',
+                    accent: '#22d3ee'
+                },
+                '1888-1981': {
+                    badge: '1888–1981 MOSES // GAME CHANGER',
+                    title: 'Game Changer 1930s',
+                    skyTop: '#1c120d',
+                    skyHorizon: '#432818',
+                    road: '#292524',
+                    lane: '#fbbf24',
+                    sun: '#f97316',
+                    accent: '#fbbf24'
+                },
+                '2026': {
+                    badge: '2026 NY-27 // GAME CHANGER',
+                    title: 'Game Changer NY-27',
+                    skyTop: '#091126',
+                    skyHorizon: '#1e293b',
+                    road: '#1e293b',
+                    lane: '#f59e0b',
+                    sun: '#fdba74',
+                    accent: '#fb923c'
+                }
+            };
+
+            // Simple Web Audio Synth Tone Generator
+            const AudioFX = {
+                ctx: null,
+                playTone(freq, dur = 0.12, type = 'triangle', vol = 0.12) {
+                    if (STATE.muted) return;
+                    try {
+                        if (!this.ctx) {
+                            const Ctx = window.AudioContext || window.webkitAudioContext;
+                            this.ctx = new Ctx();
+                        }
+                        if (this.ctx.state === 'suspended') this.ctx.resume();
+                        const now = this.ctx.currentTime;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = type;
+                        osc.frequency.setValueAtTime(freq, now);
+                        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + dur);
+                        gain.gain.setValueAtTime(vol, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + dur + 0.02);
+                    } catch (_e) {}
+                }
+            };
+
+            let toastTimer = null;
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+            }
+
+            function setEra(eraKey, warpEffect = false) {
+                const cfg = ERAS[eraKey];
+                if (!cfg) return;
+                STATE.era = eraKey;
+
+                document.querySelectorAll('[data-era]').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.era === eraKey);
+                });
+
+                const badgeEl = document.getElementById('intro-title-badge');
+                const dynTitle = document.getElementById('dynamic-gc-title');
+                const hudTitle = document.getElementById('hud-gc-title');
+                if (badgeEl) badgeEl.textContent = cfg.badge;
+                if (dynTitle) dynTitle.textContent = cfg.title;
+                if (hudTitle) hudTitle.textContent = `// ${cfg.title}`;
+
+                if (warpEffect) {
+                    AudioFX.playTone(320, 0.32, 'sawtooth', 0.14);
+                    const flash = document.getElementById('portal-warp-flash');
+                    if (flash) {
+                        flash.classList.remove('hidden');
+                        flash.classList.add('flex', 'warp-overlay-active');
+                        setTimeout(() => {
+                            flash.classList.add('hidden');
+                            flash.classList.remove('flex', 'warp-overlay-active');
+                        }, 620);
+                    }
+                    showToast(`Era Shift: ${cfg.title}`);
+                }
+            }
+
+            function setRide(ride) {
+                STATE.ride = ride;
+                ['intro-ride-shoes', 'btn-hud-shoes'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.toggle('active', ride === 'shoes');
+                });
+                ['intro-ride-board', 'btn-hud-board'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.toggle('active', ride === 'board');
+                });
+                AudioFX.playTone(ride === 'board' ? 580 : 440, 0.1);
+                showToast(ride === 'board' ? 'Golden Dagger Hoverboard Active' : 'Jet-Thruster Fly Shoes Active');
+            }
+
+            // Canvas Setup & Responsive Sizing
+            const canvas = document.getElementById('game-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Road Objects
+            const obstacles = [];
+            const orbs = [];
+            let roadScroll = 0;
+            let spawnClock = 0;
+            let orbClock = 0;
+
+            function spawnEntities(dt) {
+                spawnClock -= dt;
+                if (spawnClock <= 0) {
+                    obstacles.push({
+                        lane: [-1, 0, 1][Math.floor(Math.random() * 3)],
+                        z: 0.02
+                    });
+                    spawnClock = 0.88;
+                }
+
+                orbClock -= dt;
+                if (orbClock <= 0) {
+                    orbs.push({
+                        lane: [-1, 0, 1][Math.floor(Math.random() * 3)],
+                        z: 0.02
+                    });
+                    orbClock = 0.72;
+                }
+            }
+
+            function triggerFlame() {
+                if (!STATE.started || STATE.paused || STATE.finished) return;
+                if (STATE.flame < 20) {
+                    showToast('Recharging Sunfire...');
+                    return;
+                }
+                STATE.flame = Math.max(0, STATE.flame - 25);
+                STATE.flameFlash = 0.45;
+                AudioFX.playTone(180, 0.28, 'sawtooth', 0.16);
+                for (let i = obstacles.length - 1; i >= 0; i--) {
+                    if (obstacles[i].z > 0.45) {
+                        obstacles.splice(i, 1);
+                        STATE.score += 200;
+                    }
+                }
+                showToast('🔥 SUNFIRE BURST! +200');
+            }
+
+            function triggerSpin() {
+                if (!STATE.started || STATE.paused || STATE.finished) return;
+                if (STATE.spinAngle <= 0.05) {
+                    STATE.spinAngle = Math.PI * 2;
+                    STATE.score += 150;
+                    AudioFX.playTone(640, 0.14);
+                    showToast('↻ 360° GAME CHANGER SPIN! +150');
+                }
+            }
+
+            // Draw Game Changer Ghost Mascot with APLASH INC. Badge Above & Clean Side Labels
+            function drawGhostMascot(cx, cy, scale, timeSec) {
+                const cfg = ERAS[STATE.era];
+                const bob = Math.sin(timeSec * 5) * 4;
+                const spinScaleX = STATE.spinAngle > 0 ? Math.cos(STATE.spinAngle) : 1;
+
+                ctx.save();
+                ctx.translate(cx, cy + bob);
+                ctx.scale(scale, scale);
+
+                // Ground Shadow
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+                ctx.beginPath();
+                ctx.ellipse(0, 56, 36, 9, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Small Selective APLASH INC. Crest Above Ghost Mascot
+                ctx.fillStyle = 'rgba(6, 12, 28, 0.88)';
+                ctx.strokeStyle = 'rgba(34, 211, 238, 0.75)';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.roundRect(-36, -78, 72, 16, 8);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.font = '700 8.5px "Space Grotesk", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#a5f3fc';
+                ctx.fillText('APLASH INC.', 0, -67);
+
+                // Clean Outside Side Labels ("GAME" left, "CHANGER" right) so nothing overflows body
+                ctx.font = '900 10.5px Orbitron, sans-serif';
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#050814';
+                ctx.fillStyle = cfg.accent;
+                ctx.textAlign = 'right';
+                ctx.strokeText('GAME', -36, 4);
+                ctx.fillText('GAME', -36, 4);
+                ctx.textAlign = 'left';
+                ctx.strokeText('CHANGER', 36, 4);
+                ctx.fillText('CHANGER', 36, 4);
+
+                ctx.save();
+                ctx.scale(spinScaleX === 0 ? 0.05 : spinScaleX, 1);
+
+                // Ride Underfoot
+                if (STATE.ride === 'board') {
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.strokeStyle = '#090d16';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.roundRect(-34, 38, 68, 9, 4);
+                    ctx.fill();
+                    ctx.stroke();
+                } else {
+                    ctx.fillStyle = '#f97316';
+                    ctx.strokeStyle = '#090d16';
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    ctx.roundRect(-22, 36, 16, 10, 4);
+                    ctx.roundRect(6, 36, 16, 10, 4);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                // Ghost Torso & Tail
+                const bodyGrad = ctx.createLinearGradient(0, -40, 0, 42);
+                bodyGrad.addColorStop(0, '#ffffff');
+                bodyGrad.addColorStop(1, '#cbd5e1');
+                ctx.fillStyle = bodyGrad;
+                ctx.strokeStyle = '#090d16';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(-22, -26);
+                ctx.quadraticCurveTo(0, -44, 22, -26);
+                ctx.lineTo(28, 22);
+                ctx.lineTo(14, 34);
+                ctx.lineTo(0, 24);
+                ctx.lineTo(-14, 34);
+                ctx.lineTo(-28, 22);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Original Cheeky Face with Tongue Out
+                ctx.strokeStyle = '#090d16';
+                ctx.lineWidth = 2.4;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-14, -17);
+                ctx.lineTo(-4, -14);
+                ctx.moveTo(14, -17);
+                ctx.lineTo(4, -14);
+                ctx.stroke();
+
+                ctx.fillStyle = '#090d16';
+                ctx.beginPath();
+                ctx.ellipse(-8, -11, 2.8, 3.6, 0, 0, Math.PI * 2);
+                ctx.ellipse(8, -11, 2.8, 3.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(-9, -12.2, 1.1, 0, Math.PI * 2);
+                ctx.arc(7, -12.2, 1.1, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Smirk & Tongue Out
+                ctx.strokeStyle = '#090d16';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.moveTo(-11, -3);
+                ctx.quadraticCurveTo(0, 3, 12, -4);
+                ctx.stroke();
+
+                ctx.fillStyle = '#fb7185';
+                ctx.strokeStyle = '#090d16';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(2, -1);
+                ctx.quadraticCurveTo(5, 7, 9, -2);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Gray Cap & Orange GC Crest
+                ctx.fillStyle = '#475569';
+                ctx.beginPath();
+                ctx.arc(0, -25, 21, Math.PI, 0);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#f97316';
+                ctx.fillRect(-6, -38, 12, 10);
+
+                ctx.restore();
+
+                // Sunfire Burst Ring
+                if (STATE.flameFlash > 0) {
+                    ctx.strokeStyle = 'rgba(251, 146, 60, 0.85)';
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 56 + (0.45 - STATE.flameFlash) * 70, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            }
+
+            // Render Frame
+            function renderScene(timeSec) {
+                const cfg = ERAS[STATE.era];
+                const horizonY = height * 0.44;
+
+                // Sky Gradient
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+                skyGrad.addColorStop(0, cfg.skyTop);
+                skyGrad.addColorStop(1, cfg.skyHorizon);
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, width, horizonY);
+
+                // Retro Sunrise Disc
+                const sunR = Math.min(width, height) * 0.14;
+                const sunGrad = ctx.createLinearGradient(0, horizonY - sunR * 1.4, 0, horizonY + sunR * 0.4);
+                sunGrad.addColorStop(0, '#fef08a');
+                sunGrad.addColorStop(0.5, cfg.sun);
+                sunGrad.addColorStop(1, '#ea580c');
+                ctx.fillStyle = sunGrad;
+                ctx.beginPath();
+                ctx.arc(width * 0.5, horizonY - sunR * 0.25, sunR, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Great South Bay Water Backdrop
+                ctx.fillStyle = '#07192e';
+                ctx.fillRect(0, horizonY, width, height - horizonY);
+
+                // Perspective Causeway Road
+                const topHalfW = Math.min(110, width * 0.14);
+                const botHalfW = Math.min(440, width * 0.48);
+
+                ctx.fillStyle = cfg.road;
+                ctx.beginPath();
+                ctx.moveTo(width * 0.5 - topHalfW, horizonY);
+                ctx.lineTo(width * 0.5 + topHalfW, horizonY);
+                ctx.lineTo(width * 0.5 + botHalfW, height);
+                ctx.lineTo(width * 0.5 - botHalfW, height);
+                ctx.closePath();
+                ctx.fill();
+
+                // Glowing Road Rails
+                ctx.strokeStyle = cfg.lane;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(width * 0.5 - topHalfW, horizonY);
+                ctx.lineTo(width * 0.5 - botHalfW, height);
+                ctx.moveTo(width * 0.5 + topHalfW, horizonY);
+                ctx.lineTo(width * 0.5 + botHalfW, height);
+                ctx.stroke();
+
+                // Moving Lane Dashes
+                ctx.strokeStyle = cfg.lane;
+                ctx.lineWidth = 2.5;
+                for (let i = 0; i < 12; i++) {
+                    const t1 = ((i / 12) + roadScroll) % 1;
+                    const t2 = Math.min(1, t1 + 0.042);
+                    const y1 = horizonY + Math.pow(t1, 1.55) * (height - horizonY);
+                    const y2 = horizonY + Math.pow(t2, 1.55) * (height - horizonY);
+                    [-0.33, 0.33].forEach((laneFrac) => {
+                        const x1 = width * 0.5 + (topHalfW + (botHalfW - topHalfW) * Math.pow(t1, 1.55)) * laneFrac;
+                        const x2 = width * 0.5 + (topHalfW + (botHalfW - topHalfW) * Math.pow(t2, 1.55)) * laneFrac;
+                        ctx.beginPath();
+                        ctx.moveTo(x1, y1);
+                        ctx.lineTo(x2, y2);
+                        ctx.stroke();
+                    });
+                }
+
+                // Orbs & Obstacles
+                orbs.forEach((o) => {
+                    const p = Math.pow(o.z, 1.55);
+                    const y = horizonY + p * (height - horizonY);
+                    const halfW = topHalfW + (botHalfW - topHalfW) * p;
+                    const x = width * 0.5 + o.lane * halfW * 0.58;
+                    const r = 5 + p * 14;
+                    ctx.fillStyle = '#22d3ee';
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                obstacles.forEach((ob) => {
+                    const p = Math.pow(ob.z, 1.55);
+                    const y = horizonY + p * (height - horizonY);
+                    const halfW = topHalfW + (botHalfW - topHalfW) * p;
+                    const x = width * 0.5 + ob.lane * halfW * 0.58;
+                    const sz = 10 + p * 34;
+                    ctx.fillStyle = '#ef4444';
+                    ctx.strokeStyle = '#fecaca';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(x - sz * 0.5, y - sz * 0.5, sz, sz, 6);
+                    ctx.fill();
+                    ctx.stroke();
+                });
+
+                // Player Mascot
+                const playerY = height * 0.79;
+                const playerScale = Math.max(0.95, Math.min(1.25, width / 900));
+                const laneOffsetPx = STATE.playerX * (botHalfW * 0.52);
+                drawGhostMascot(width * 0.5 + laneOffsetPx, playerY, playerScale, timeSec);
+            }
+
+            function formatClock(sec) {
+                const s = Math.max(0, Math.ceil(sec));
+                const m = Math.floor(s / 60);
+                const rem = s % 60;
+                return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+            }
+
+            function openFinishHub(completedRun = false) {
+                const overlay = document.getElementById('finish-overlay');
+                const heading = document.getElementById('finish-heading');
+                const scoreEl = document.getElementById('finish-score');
+                if (heading) {
+                    heading.textContent = completedRun
+                        ? 'Sunrise Causeway Cleared! 0D Sales & Prize Unlocked'
+                        : '0D Real Sales Pictures & Sunrise Garage';
+                }
+                if (scoreEl) scoreEl.textContent = String(STATE.score).padStart(6, '0');
+                if (overlay) {
+                    overlay.classList.remove('hidden');
+                    overlay.classList.add('flex');
+                }
+            }
+
+            function startOrRestartRace() {
+                STATE.started = true;
+                STATE.paused = false;
+                STATE.finished = false;
+                STATE.score = 0;
+                STATE.raceTimeLeft = RACE_DURATION_SEC;
+                STATE.boost = 100;
+                STATE.flame = 100;
+                STATE.laneIndex = 0;
+                STATE.playerX = 0;
+                obstacles.length = 0;
+                orbs.length = 0;
+
+                document.getElementById('intro-overlay')?.classList.add('hidden');
+                const fin = document.getElementById('finish-overlay');
+                if (fin) {
+                    fin.classList.add('hidden');
+                    fin.classList.remove('flex');
+                }
+                AudioFX.playTone(520, 0.22);
+                showToast('3:00 Sunrise Run Live!');
+            }
+
+            // UI Wiring
+            document.querySelectorAll('[data-era]').forEach((btn) => {
+                btn.addEventListener('click', () => setEra(btn.dataset.era, true));
+            });
+
+            document.getElementById('intro-ride-shoes')?.addEventListener('click', () => setRide('shoes'));
+            document.getElementById('intro-ride-board')?.addEventListener('click', () => setRide('board'));
+            document.getElementById('btn-hud-shoes')?.addEventListener('click', () => setRide('shoes'));
+            document.getElementById('btn-hud-board')?.addEventListener('click', () => setRide('board'));
+
+            document.getElementById('btn-start-race')?.addEventListener('click', startOrRestartRace);
+            document.getElementById('btn-restart-race')?.addEventListener('click', startOrRestartRace);
+
+            document.getElementById('btn-exit-intro')?.addEventListener('click', () => {
+                document.getElementById('intro-overlay')?.classList.add('hidden');
+                STATE.started = true;
+                showToast('Entered Free Cruise Mode');
+            });
+
+            document.getElementById('btn-hud-exit')?.addEventListener('click', () => {
+                STATE.started = false;
+                document.getElementById('intro-overlay')?.classList.remove('hidden');
+                showToast('Returned to APLASH INC. Portal');
+            });
+
+            document.getElementById('btn-hud-pause')?.addEventListener('click', (e) => {
+                STATE.paused = !STATE.paused;
+                e.currentTarget.textContent = STATE.paused ? '▶' : '❚❚';
+                showToast(STATE.paused ? 'Paused' : 'Resumed');
+            });
+
+            document.getElementById('btn-hud-mute')?.addEventListener('click', (e) => {
+                STATE.muted = !STATE.muted;
+                e.currentTarget.textContent = STATE.muted ? '🔇' : '🔊';
+                showToast(STATE.muted ? 'Audio Muted' : 'Audio Enabled');
+            });
+
+            // Portal Pages & Tools Modal Wiring
+            const pagesModal = document.getElementById('pages-modal');
+            const openPagesModal = () => {
+                pagesModal?.classList.remove('hidden');
+                pagesModal?.classList.add('flex');
+            };
+            document.getElementById('btn-open-pages')?.addEventListener('click', openPagesModal);
+            document.getElementById('btn-hud-pages')?.addEventListener('click', openPagesModal);
+            document.getElementById('btn-close-pages')?.addEventListener('click', () => {
+                pagesModal?.classList.add('hidden');
+                pagesModal?.classList.remove('flex');
+            });
+
+            document.querySelectorAll('.page-tab-btn').forEach((tabBtn) => {
+                tabBtn.addEventListener('click', () => {
+                    const target = tabBtn.dataset.tab;
+                    document.querySelectorAll('.page-tab-btn').forEach((b) => b.classList.remove('active'));
+                    tabBtn.classList.add('active');
+                    ['archive', 'audio', 'links'].forEach((t) => {
+                        const panel = document.getElementById(`page-tab-${t}`);
+                        if (panel) panel.classList.toggle('hidden', t !== target);
+                    });
+                });
+            });
+
+            // Sales / Postcards Modal & 0D Sales -> Portal Links
+            document.getElementById('btn-open-sales')?.addEventListener('click', () => openFinishHub(false));
+            document.getElementById('btn-hud-sales')?.addEventListener('click', () => openFinishHub(false));
+            document.getElementById('btn-jump-sales-from-pages')?.addEventListener('click', () => {
+                pagesModal?.classList.add('hidden');
+                pagesModal?.classList.remove('flex');
+                openFinishHub(false);
+            });
+            document.getElementById('btn-close-finish')?.addEventListener('click', () => {
+                const fin = document.getElementById('finish-overlay');
+                fin?.classList.add('hidden');
+                fin?.classList.remove('flex');
+            });
+
+            document.querySelectorAll('.portal-sale-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    const targetEra = card.dataset.portalEra || '3025';
+                    const targetRide = card.dataset.portalRide || 'shoes';
+                    const label = card.dataset.portalLabel || 'Portal Gear';
+                    const fin = document.getElementById('finish-overlay');
+                    fin?.classList.add('hidden');
+                    fin?.classList.remove('flex');
+                    setEra(targetEra, true);
+                    setRide(targetRide);
+                    startOrRestartRace();
+                    showToast(`Equipped ${label} in Sunrise Portal!`);
+                });
+            });
+
+            // Custom Audio File Loader
+            const audioInput = document.getElementById('custom-audio-input');
+            const audioPlayer = document.getElementById('custom-audio-player');
+            if (audioInput && audioPlayer) {
+                audioInput.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    audioPlayer.src = URL.createObjectURL(file);
+                    audioPlayer.classList.remove('hidden');
+                    audioPlayer.play().catch(() => {});
+                    showToast(`Loaded Track: ${file.name}`);
+                });
+            }
+
+            // Claim & Copy Postcard (Safe Clipboard Fallback)
+            document.getElementById('btn-claim-postcard')?.addEventListener('click', (e) => {
+                const missionCode = document.getElementById('mission-code')?.textContent.trim() || 'GC-3025-SUNRISE';
+                const missionTitle = document.getElementById('mission-title')?.textContent.trim() || 'Operation: Jones-to-Montauk Quantum Relay';
+                const prizeTitle = document.getElementById('prize-name')?.textContent.trim() || 'Golden Dagger Crest & Full Track Key';
+
+                const text = [
+                    'APLASH INC. — THE GHOST OF SUNRISE: GAME CHANGER E-POSTCARD',
+                    'Route: Sunrise Highway (NY-27) • 3025 ↔ 1888–1981 Robert Moses Era',
+                    `Prize Unlocked: ${prizeTitle}`,
+                    `Special Mission: ${missionTitle} [${missionCode}]`,
+                    `Score: ${STATE.score}`
+                ].join('\n');
+
+                let copied = false;
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    copied = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                } catch (_err) {
+                    copied = false;
+                }
+
+                if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                }
+
+                e.currentTarget.textContent = '✓ Postcard Claimed';
+                const statusEl = document.getElementById('postcard-claim-status');
+                if (statusEl) {
+                    statusEl.classList.remove('hidden');
+                    statusEl.textContent = `✓ Postcard Claimed (${missionCode}) & Copied!`;
+                }
+                showToast('Postcard Claimed & Copied!');
+            });
+
+            // Driving Controls
+            document.getElementById('pad-left')?.addEventListener('click', () => {
+                STATE.laneIndex = Math.max(-1, STATE.laneIndex - 1);
+            });
+            document.getElementById('pad-right')?.addEventListener('click', () => {
+                STATE.laneIndex = Math.min(1, STATE.laneIndex + 1);
+            });
+            document.getElementById('pad-360')?.addEventListener('click', triggerSpin);
+            document.getElementById('pad-flame')?.addEventListener('click', triggerFlame);
+
+            const padBoost = document.getElementById('pad-boost');
+            if (padBoost) {
+                padBoost.addEventListener('pointerdown', () => { STATE.boosting = true; });
+                padBoost.addEventListener('pointerup', () => { STATE.boosting = false; });
+                padBoost.addEventListener('pointerleave', () => { STATE.boosting = false; });
+            }
+
+            window.addEventListener('keydown', (e) => {
+                if (e.code === 'ArrowLeft' || e.code === 'KeyA') STATE.laneIndex = Math.max(-1, STATE.laneIndex - 1);
+                if (e.code === 'ArrowRight' || e.code === 'KeyD') STATE.laneIndex = Math.min(1, STATE.laneIndex + 1);
+                if (e.code === 'KeyQ' || e.code === 'KeyE') triggerSpin();
+                if (e.code === 'Space' || e.code === 'KeyF') {
+                    e.preventDefault();
+                    triggerFlame();
+                }
+                if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ShiftLeft') STATE.boosting = true;
+            });
+
+            window.addEventListener('keyup', (e) => {
+                if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ShiftLeft') STATE.boosting = false;
+            });
+
+            // Main Game Loop
+            let lastTime = performance.now();
+            function loop(now) {
+                requestAnimationFrame(loop);
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+
+                if (!STATE.paused) {
+                    const speedMult = (STATE.boosting && STATE.boost > 2) ? 1.65 : 1.0;
+                    roadScroll = (roadScroll + dt * 0.55 * speedMult) % 1;
+
+                    if (STATE.boosting && STATE.boost > 2) {
+                        STATE.boost = Math.max(0, STATE.boost - 28 * dt);
+                    } else {
+                        STATE.boost = Math.min(100, STATE.boost + 14 * dt);
+                    }
+                    STATE.flame = Math.min(100, STATE.flame + 10 * dt);
+                    if (STATE.flameFlash > 0) STATE.flameFlash = Math.max(0, STATE.flameFlash - dt);
+                    if (STATE.spinAngle > 0) STATE.spinAngle = Math.max(0, STATE.spinAngle - dt * 11);
+
+                    STATE.playerX += (STATE.laneIndex - STATE.playerX) * Math.min(1, dt * 12);
+
+                    if (STATE.started && !STATE.finished) {
+                        STATE.raceTimeLeft = Math.max(0, STATE.raceTimeLeft - dt);
+                        STATE.score += Math.round(dt * 45 * speedMult);
+                        spawnEntities(dt);
+
+                        for (let i = orbs.length - 1; i >= 0; i--) {
+                            orbs[i].z += dt * 0.58 * speedMult;
+                            if (orbs[i].z > 0.8 && orbs[i].z < 0.94 && orbs[i].lane === STATE.laneIndex) {
+                                STATE.score += 120;
+                                STATE.flame = Math.min(100, STATE.flame + 10);
+                                AudioFX.playTone(760, 0.1);
+                                orbs.splice(i, 1);
+                                continue;
+                            }
+                            if (orbs[i].z > 1.08) orbs.splice(i, 1);
+                        }
+
+                        for (let i = obstacles.length - 1; i >= 0; i--) {
+                            obstacles[i].z += dt * 0.58 * speedMult;
+                            if (obstacles[i].z > 0.81 && obstacles[i].z < 0.93 && obstacles[i].lane === STATE.laneIndex) {
+                                STATE.score = Math.max(0, STATE.score - 120);
+                                AudioFX.playTone(160, 0.16, 'sawtooth');
+                                showToast('Corridor Bump! -120');
+                                obstacles.splice(i, 1);
+                                continue;
+                            }
+                            if (obstacles[i].z > 1.08) obstacles.splice(i, 1);
+                        }
+
+                        if (STATE.raceTimeLeft <= 0) {
+                            STATE.finished = true;
+                            if (STATE.score > STATE.bestScore) {
+                                STATE.bestScore = STATE.score;
+                                localStorage.setItem('gos_aplash_best', String(STATE.bestScore));
+                            }
+                            openFinishHub(true);
+                        }
+                    }
+                }
+
+                // Update HUD Readouts
+                const scoreEl = document.getElementById('hud-score');
+                const timerEl = document.getElementById('hud-timer');
+                const meterTimer = document.getElementById('meter-timer');
+                const meterBoost = document.getElementById('meter-boost');
+                const meterFlame = document.getElementById('meter-flame');
+                const boostPct = document.getElementById('hud-boost-pct');
+                const flamePct = document.getElementById('hud-flame-pct');
+
+                if (scoreEl) scoreEl.textContent = String(STATE.score).padStart(6, '0');
+                if (timerEl) timerEl.textContent = formatClock(STATE.raceTimeLeft);
+                if (meterTimer) meterTimer.style.width = `${((RACE_DURATION_SEC - STATE.raceTimeLeft) / RACE_DURATION_SEC) * 100}%`;
+                if (meterBoost) meterBoost.style.width = `${Math.round(STATE.boost)}%`;
+                if (meterFlame) meterFlame.style.width = `${Math.round(STATE.flame)}%`;
+                if (boostPct) boostPct.textContent = `${Math.round(STATE.boost)}%`;
+                if (flamePct) flamePct.textContent = `${Math.round(STATE.flame)}%`;
+
+                renderScene(now / 1000);
+            }
+
+            requestAnimationFrame(loop);
+        })();
+    </script>
+</body>
+</html>
